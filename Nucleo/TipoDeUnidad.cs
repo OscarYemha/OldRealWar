@@ -9,4 +9,5 @@ public enum Categoria
     Helicoptero
 };
 
-public record TipoDeUnidad(string Nombre, Categoria Categoria, int VidaMaxima, float Velocidad, float VelocidadDeGiro, float DistanciaDeDeteccion, float EcoRadar, IReadOnlyList<Armamento> Armamentos);
+// Velocidades estan en Km/h y Blindaje va de 0 a 1.
+public record TipoDeUnidad(string Nombre, Categoria Categoria, int VidaMaxima, float Blindaje, float VelocidadMinima, float VelocidadCrucero, float VelocidadMaxima, float VelocidadDeGiro, float DistanciaDeDeteccion, float EcoRadar, IReadOnlyList<Armamento> Armamentos);

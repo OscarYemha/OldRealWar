@@ -14,21 +14,16 @@ public class Unidad
 {
     public TipoDeUnidad TipoDeUnidad { get; }
     public Bando Bando { get; }
-    public int Vida { get; private set; }
+    public const int VidaMaxima = 100;
+    public int Vida { get; private set; } = VidaMaxima;
     public bool EstaVivo => Vida > 0;
     public Vector2 Posicion { get; private set; }
     public Vector2 Destino { get; private set; }
 
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion)
     {
-        if (tipoDeUnidad.VidaMaxima <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(tipoDeUnidad.VidaMaxima), "La vida inicial debe ser mayor a 0");
-        }
-
         TipoDeUnidad = tipoDeUnidad;
         Bando = bando;
-        Vida = tipoDeUnidad.VidaMaxima;
         Posicion = posicion;
         Destino = posicion;
     }
@@ -40,7 +35,8 @@ public class Unidad
             throw new ArgumentOutOfRangeException(nameof(cantidad), "El daño debe ser mayor a 0");
         }
 
-        Vida = Math.Max(0, Vida - cantidad);
+        int danioFinal = (int)MathF.Round(cantidad * (1 - TipoDeUnidad.Blindaje));
+        Vida = Math.Max(0, Vida - danioFinal);
     }
 
     public void MoverHacia(Vector2 destino)
@@ -50,7 +46,7 @@ public class Unidad
 
     public void Avanzar(float segundos)
     {
-        float distanciaRecorrida = segundos * TipoDeUnidad.Velocidad;
+        float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
         float distanciaRestante = Vector2.Distance(Posicion, Destino);
 
         if(distanciaRestante <= distanciaRecorrida)

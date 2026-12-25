@@ -20,7 +20,7 @@ public class UnidadPruebas
 
         avion.RecibirDanio(40);
 
-        Assert.Equal(60, avion.Vida);
+        Assert.Equal(64, avion.Vida);
     }
 
     [Fact]
@@ -39,10 +39,10 @@ public class UnidadPruebas
     {
         var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
-        avion.MoverHacia(new Vector2(200, 0));
+        avion.MoverHacia(new Vector2(1000, 0));
         avion.Avanzar(2);
 
-        Assert.Equal(new Vector2(120, 0), avion.Posicion);
+        Assert.Equal(245.83f, avion.Posicion.X, 2);
     }
 
     [Fact]

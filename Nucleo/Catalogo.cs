@@ -11,9 +11,10 @@ public static class Catalogo
     // Catálogo de Tipo de Unidad
 
     // ---------- Aviones ----------
-    public static readonly TipoDeUnidad F16 = new TipoDeUnidad("F-16", Categoria.Caza, 100, 60, 90, 300, 1, [new Armamento(Canion, 200), new Armamento(MisilAireAire, 6)]);
-    public static readonly TipoDeUnidad F117 = new TipoDeUnidad("F-117", Categoria.Bombardero, 80, 45, 45, 200, 0.2f, [new Armamento(BombaGuiada, 2)]);
+    public static readonly TipoDeUnidad F16 = new TipoDeUnidad(Nombre: "F-16", Categoria: Categoria.Caza, VidaMaxima: 100, Blindaje: 0.1f, VelocidadMinima: 220, VelocidadCrucero: 885, VelocidadMaxima: 2400, VelocidadDeGiro: 90, DistanciaDeDeteccion: 300, EcoRadar: 1, [new Armamento(Canion, 200), new Armamento(MisilAireAire, 6)]);
+    public static readonly TipoDeUnidad F117 = new TipoDeUnidad(Nombre: "F-117", Categoria: Categoria.Bombardero, VidaMaxima: 100, Blindaje: 0.05f, VelocidadMinima: 270, VelocidadCrucero: 885, VelocidadMaxima: 990, VelocidadDeGiro: 45, DistanciaDeDeteccion: 200, EcoRadar: 0.2f, [new Armamento(BombaGuiada, 2)]);
 
-    public static readonly TipoDeUnidad Apache = new TipoDeUnidad("Apache", Categoria.Helicoptero, 120, 40, 120, 200, 0.8f, [new Armamento(Canion, 400), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
+    // ---------- Helicópteros ----------
+    public static readonly TipoDeUnidad Apache = new TipoDeUnidad(Nombre: "Apache", Categoria: Categoria.Helicoptero, VidaMaxima: 100, Blindaje: 0.3f, VelocidadMinima: 0, VelocidadCrucero: 265, VelocidadMaxima: 293, VelocidadDeGiro: 120, DistanciaDeDeteccion: 200, EcoRadar: 0.8f, [new Armamento(Canion, 400), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
 
 };
