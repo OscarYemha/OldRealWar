@@ -12,9 +12,7 @@ public enum Bando
 public class Unidad
 {
     public TipoDeUnidad TipoDeUnidad { get; }
-
     public Bando Bando { get; }
-
     public int Vida { get; private set; }
 
     public bool EstaVivo => Vida > 0;
