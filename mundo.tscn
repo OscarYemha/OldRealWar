@@ -1,3 +1,27 @@
 [gd_scene format=3 uid="uid://cexc3f2a67fnn"]
 
+[ext_resource type="Script" uid="uid://pmg2s5j1xtdx" path="res://UnidadVisual.cs" id="1_6ba58"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tdmk3"]
+size = Vector2(500, 500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8cgoj"]
+size = Vector3(10, 4, 10)
+
 [node name="Mundo" type="Node3D" unique_id=2086359277]
+
+[node name="Piso" type="MeshInstance3D" parent="." unique_id=2103289417]
+mesh = SubResource("PlaneMesh_tdmk3")
+
+[node name="Luz" type="DirectionalLight3D" parent="." unique_id=1672868636]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 500.0
+
+[node name="Camara" type="Camera3D" parent="." unique_id=40224111]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 150, 150)
+
+[node name="Apache" type="MeshInstance3D" parent="." unique_id=1025528280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+mesh = SubResource("BoxMesh_8cgoj")
+script = ExtResource("1_6ba58")
