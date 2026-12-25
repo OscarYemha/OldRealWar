@@ -2,7 +2,7 @@ using Godot;
 using OldRealWar.Nucleo;
 using System;
 
-public partial class UnidadVisual : MeshInstance3D
+public partial class UnidadVisual : Node3D
 {
 	private Unidad _unidad;
 	public override void _Ready()

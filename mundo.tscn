@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://cexc3f2a67fnn"]
 
 [ext_resource type="Script" uid="uid://pmg2s5j1xtdx" path="res://UnidadVisual.cs" id="1_6ba58"]
+[ext_resource type="PackedScene" uid="uid://dgdvltxk1tupu" path="res://Modelos/Apache.glb" id="2_lgngo"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tdmk3"]
 size = Vector2(500, 500)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8cgoj"]
-size = Vector3(10, 4, 10)
 
 [node name="Mundo" type="Node3D" unique_id=2086359277]
 
@@ -21,7 +19,8 @@ directional_shadow_max_distance = 500.0
 [node name="Camara" type="Camera3D" parent="." unique_id=40224111]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 150, 150)
 
-[node name="Apache" type="MeshInstance3D" parent="." unique_id=1025528280]
+[node name="Apache" type="Node3D" parent="." unique_id=459253477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
-mesh = SubResource("BoxMesh_8cgoj")
 script = ExtResource("1_6ba58")
+
+[node name="Apache2" parent="Apache" unique_id=1611082685 instance=ExtResource("2_lgngo")]
