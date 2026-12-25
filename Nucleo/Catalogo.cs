@@ -14,4 +14,6 @@ public static class Catalogo
     public static readonly TipoDeUnidad F16 = new TipoDeUnidad("F-16", Categoria.Caza, 100, 60, 90, 300, 1, [new Armamento(Canion, 200), new Armamento(MisilAireAire, 6)]);
     public static readonly TipoDeUnidad F117 = new TipoDeUnidad("F-117", Categoria.Bombardero, 80, 45, 45, 200, 0.2f, [new Armamento(BombaGuiada, 2)]);
 
+    public static readonly TipoDeUnidad Apache = new TipoDeUnidad("Apache", Categoria.Helicoptero, 120, 40, 120, 200, 0.8f, [new Armamento(Canion, 400), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
+
 };
