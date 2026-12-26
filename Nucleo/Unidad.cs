@@ -29,6 +29,7 @@ public class Unidad
         Bando = bando;
         Posicion = posicion;
         Destino = posicion;
+        VelocidadActual = tipoDeUnidad.VelocidadMinima;
     }
 
     public void RecibirDanio(int cantidad)
@@ -70,7 +71,9 @@ public class Unidad
         float alineacion = Math.Max(0, Vector2.Dot(frente, direccion));
         float cercania = Math.Min(1, distanciaRestante / DistanciaDeFrenado);
 
-        VelocidadActual = Math.Max(TipoDeUnidad.VelocidadMinima, TipoDeUnidad.VelocidadCrucero * alineacion * cercania);
+        float velocidadDeseada = Math.Max(TipoDeUnidad.VelocidadMinima, TipoDeUnidad.VelocidadCrucero * alineacion * cercania);
+        float aumentoMaximo = segundos * Escala.AceleracionAKmh(TipoDeUnidad.Aceleracion);
+        VelocidadActual = Math.Min(velocidadDeseada, VelocidadActual + aumentoMaximo);
 
         Posicion += frente * segundos * Escala.KmhAMetros(VelocidadActual);
     }

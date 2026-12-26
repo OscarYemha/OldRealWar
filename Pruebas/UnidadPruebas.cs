@@ -42,7 +42,8 @@ public class UnidadPruebas
         avion.MoverHacia(new Vector2(1000, 0));
         avion.Avanzar(2);
 
-        Assert.Equal(245.83f, avion.Posicion.X, 2);
+        Assert.Equal(108.67f, avion.Posicion.X, 2);
+        Assert.Equal(391.2f, avion.VelocidadActual, 2);
     }
 
     [Fact]
@@ -68,5 +69,16 @@ public class UnidadPruebas
         }
 
         Assert.Equal(new Vector2(0, 3), helicoptero.Posicion);
+    }
+
+    [Fact]
+    public void Apache_NoVuelaMarchaAtras()
+    {
+        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+
+        helicoptero.MoverHacia(new Vector2(-200, 0));
+        helicoptero.Avanzar(0.1f);
+
+        Assert.Equal(0, helicoptero.Posicion.X, 2);
     }
 }
