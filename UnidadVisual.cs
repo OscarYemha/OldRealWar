@@ -4,18 +4,51 @@ using System;
 
 public partial class UnidadVisual : Node3D
 {
+	private const float AlturaVuelo = 15f;
+
 	private Unidad _unidad;
+	private Node3D _rotorPrincipalHelicoptero;
+	private Node3D _rotorColaHelicoptero;
 	public override void _Ready()
 	{
 		_unidad = new Unidad(Catalogo.Apache, Bando.Jugador, System.Numerics.Vector2.Zero);
 
-		_unidad.MoverHacia(new System.Numerics.Vector2(200, 0));
+		_rotorPrincipalHelicoptero = (Node3D)FindChild("Rotor_principal");
+		_rotorColaHelicoptero = (Node3D)FindChild("Rotor_cola");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		_unidad.Avanzar((float)delta);
-		Position = new Vector3(_unidad.Posicion.X, 15, _unidad.Posicion.Y);
+
+		Position = new Vector3(_unidad.Posicion.X, AlturaVuelo, _unidad.Posicion.Y);
+
+		Vector3 destino = new Vector3(_unidad.Destino.X, AlturaVuelo, _unidad.Destino.Y);
+		if (Position != destino)
+		{
+			LookAt(destino);	
+		}
+
+		_rotorPrincipalHelicoptero.RotateY(20 * (float)delta);
+		_rotorColaHelicoptero.RotateX(20 * (float)delta);
+	}
+
+	public override void _UnhandledInput(InputEvent evento)
+	{
+		if (evento is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } clic)
+		{
+			Camera3D camara = GetViewport().GetCamera3D();
+			Vector3 origen = camara.ProjectRayOrigin(clic.Position);
+			Vector3 direccion = camara.ProjectRayNormal(clic.Position);
+
+			Plane suelo = new Plane(Vector3.Up, 0);
+			Vector3? punto = suelo.IntersectsRay(origen, direccion);
+
+			if (punto != null)
+			{
+				_unidad.MoverHacia(new System.Numerics.Vector2(punto.Value.X, punto.Value.Z));
+			}
+		}
 	}
 }
