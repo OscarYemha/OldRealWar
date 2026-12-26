@@ -1,4 +1,13 @@
+using System;
+
 namespace OldRealWar.Nucleo;
+
+public enum Modelo
+{
+    F16,
+    F117,
+    Apache    
+}
 
 public static class Catalogo
 {
@@ -17,4 +26,11 @@ public static class Catalogo
     // ---------- Helicópteros ----------
     public static readonly TipoDeUnidad Apache = new TipoDeUnidad(Nombre: "Apache", Categoria: Categoria.Helicoptero, VidaMaxima: 100, Blindaje: 0.3f, VelocidadMinima: 0, VelocidadCrucero: 265, VelocidadMaxima: 293, Aceleracion: 6, VelocidadDeGiro: 60, InclinacionMaxima: 45, DistanciaDeDeteccion: 200, EcoRadar: 0.8f, [new Armamento(Canion, 400), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
 
+    public static TipoDeUnidad Obtener(Modelo modelo) => modelo switch
+    {
+        Modelo.F16 => F16,
+        Modelo.F117 => F117,
+        Modelo.Apache => Apache,
+        _ => throw new ArgumentOutOfRangeException(nameof(modelo))
+    };
 };

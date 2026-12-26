@@ -12,9 +12,12 @@ public partial class UnidadVisual : Node3D
 	private float _rumboAnterior;
 	private float _inclinacion;
 
+	[Export]
+	public Modelo Modelo { get; set; } = Modelo.Apache;
+
 	public override void _Ready()
 	{
-		_unidad = new Unidad(Catalogo.Apache, Bando.Jugador, System.Numerics.Vector2.Zero);
+		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z));
 
 		_rotorPrincipalHelicoptero = (Node3D)FindChild("Rotor_principal");
 		_rotorColaHelicoptero = (Node3D)FindChild("Rotor_cola");
@@ -37,8 +40,11 @@ public partial class UnidadVisual : Node3D
 		float inclinacionDeseada = _unidad.TipoDeUnidad.InclinacionMaxima * giro * avance;
 		_inclinacion = Mathf.Lerp(_inclinacion, inclinacionDeseada, 4 * (float)delta);
 
-		_rotorPrincipalHelicoptero.RotateY(20 * (float)delta);
-		_rotorColaHelicoptero.RotateX(20 * (float)delta);
+		if (_rotorPrincipalHelicoptero != null)
+		{
+			_rotorPrincipalHelicoptero.RotateY(20 * (float)delta);
+			_rotorColaHelicoptero.RotateX(20 * (float)delta);
+		}
 
 		RotationDegrees = new Vector3(0, -_unidad.Rumbo - 90, -_inclinacion);
 	}
