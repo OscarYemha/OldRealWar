@@ -39,11 +39,14 @@ public class UnidadPruebas
     {
         var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
+        float velocidad = 240 + 2 * Escala.AceleracionAKmh(7);
+        float distancia = 2 * Escala.KmhAMetros(velocidad);
+
         avion.MoverHacia(new Vector2(1000, 0));
         avion.Avanzar(2);
 
-        Assert.Equal(108.67f, avion.Posicion.X, 2);
-        Assert.Equal(391.2f, avion.VelocidadActual, 2);
+        Assert.Equal(distancia, avion.Posicion.X, 2);
+        Assert.Equal(velocidad, avion.VelocidadActual, 2);
     }
 
     [Fact]

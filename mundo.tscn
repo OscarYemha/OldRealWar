@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://pmg2s5j1xtdx" path="res://UnidadVisual.cs" id="1_6ba58"]
 [ext_resource type="Script" uid="uid://be0lxnkufvre7" path="res://Camara.cs" id="1_fw4w5"]
 [ext_resource type="PackedScene" uid="uid://dgdvltxk1tupu" path="res://Modelos/Apache.glb" id="2_lgngo"]
+[ext_resource type="PackedScene" uid="uid://bgnfokjxe6r5i" path="res://Modelos/F-16.glb" id="4_otwa2"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tdmk3"]
-size = Vector2(500, 500)
+size = Vector2(2000, 2000)
 
 [node name="Mundo" type="Node3D" unique_id=2086359277]
 
@@ -26,3 +27,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
 script = ExtResource("1_6ba58")
 
 [node name="Apache2" parent="Apache" unique_id=1611082685 instance=ExtResource("2_lgngo")]
+
+[node name="F16" type="Node3D" parent="." unique_id=235029976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 15, 0)
+script = ExtResource("1_6ba58")
+Modelo = 0
+
+[node name="F-16" parent="F16" unique_id=1680770992 instance=ExtResource("4_otwa2")]
