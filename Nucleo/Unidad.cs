@@ -15,11 +15,13 @@ public class Unidad
     public TipoDeUnidad TipoDeUnidad { get; }
     public Bando Bando { get; }
     public const int VidaMaxima = 100;
+    public const float DistanciaDeFrenado = 25f;
     public int Vida { get; private set; } = VidaMaxima;
     public bool EstaVivo => Vida > 0;
     public Vector2 Posicion { get; private set; }
     public Vector2 Destino { get; private set; }
     public float Rumbo { get; private set; }
+    public float VelocidadActual { get; private set; }
 
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion)
     {
@@ -53,6 +55,7 @@ public class Unidad
         if(distanciaRestante <= distanciaRecorrida)
         {
             Posicion = Destino;
+            VelocidadActual = TipoDeUnidad.VelocidadMinima;
             return;
         }
 
@@ -65,10 +68,11 @@ public class Unidad
         float radianes = Rumbo * MathF.PI / 180;
         Vector2 frente = new Vector2(MathF.Cos(radianes), MathF.Sin(radianes));
         float alineacion = Math.Max(0, Vector2.Dot(frente, direccion));
+        float cercania = Math.Min(1, distanciaRestante / DistanciaDeFrenado);
 
-        float velocidad = Math.Max(TipoDeUnidad.VelocidadMinima, TipoDeUnidad.VelocidadCrucero * alineacion);
+        VelocidadActual = Math.Max(TipoDeUnidad.VelocidadMinima, TipoDeUnidad.VelocidadCrucero * alineacion * cercania);
 
-        Posicion += frente * segundos * Escala.KmhAMetros(velocidad);
+        Posicion += frente * segundos * Escala.KmhAMetros(VelocidadActual);
     }
 
 };

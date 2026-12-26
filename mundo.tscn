@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cexc3f2a67fnn"]
 
 [ext_resource type="Script" uid="uid://pmg2s5j1xtdx" path="res://UnidadVisual.cs" id="1_6ba58"]
+[ext_resource type="Script" uid="uid://be0lxnkufvre7" path="res://Camara.cs" id="1_fw4w5"]
 [ext_resource type="PackedScene" uid="uid://dgdvltxk1tupu" path="res://Modelos/Apache.glb" id="2_lgngo"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tdmk3"]
@@ -18,6 +19,7 @@ directional_shadow_max_distance = 500.0
 
 [node name="Camara" type="Camera3D" parent="." unique_id=40224111]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 150, 150)
+script = ExtResource("1_fw4w5")
 
 [node name="Apache" type="Node3D" parent="." unique_id=459253477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)

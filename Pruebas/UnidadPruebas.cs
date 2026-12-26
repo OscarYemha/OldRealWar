@@ -55,4 +55,18 @@ public class UnidadPruebas
 
         Assert.Equal(new Vector2(200, 0), helicoptero.Posicion);
     }
+
+    [Fact]
+    public void Apache_LlegaAUnDestinoCercano()
+    {
+        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        helicoptero.MoverHacia(new Vector2(0, 3));
+
+        for (int cuadro = 0; cuadro < 300; cuadro++)
+        {
+            helicoptero.Avanzar(1f / 60);
+        }
+
+        Assert.Equal(new Vector2(0, 3), helicoptero.Posicion);
+    }
 }
