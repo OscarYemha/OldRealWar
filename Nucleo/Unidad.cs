@@ -53,16 +53,23 @@ public class Unidad
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
         float distanciaRestante = Vector2.Distance(Posicion, Destino);
 
-        if(distanciaRestante <= distanciaRecorrida)
+        if(distanciaRestante <= distanciaRecorrida && TipoDeUnidad.PuedeDetenerse)
         {
             Posicion = Destino;
             VelocidadActual = TipoDeUnidad.VelocidadMinima;
             return;
         }
 
-        Vector2 direccion = Vector2.Normalize(Destino - Posicion);
+        Vector2 direccion = distanciaRestante > 0 ? Vector2.Normalize(Destino - Posicion) : Vector2.UnitX;
 
         float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
+
+        if (!TipoDeUnidad.PuedeDetenerse)
+        {
+            float proporcion = TipoDeUnidad.RadioDeGiro * 1.2f / distanciaRestante;
+            rumboDeseado += Math.Min(150, 90 * proporcion * proporcion);
+        }
+
         float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
         Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
         
@@ -71,7 +78,8 @@ public class Unidad
         float alineacion = Math.Max(0, Vector2.Dot(frente, direccion));
         float cercania = Math.Min(1, distanciaRestante / DistanciaDeFrenado);
 
-        float velocidadDeseada = Math.Max(TipoDeUnidad.VelocidadMinima, TipoDeUnidad.VelocidadCrucero * alineacion * cercania);
+        float velocidadSegunTipo = TipoDeUnidad.PuedeDetenerse ? TipoDeUnidad.VelocidadCrucero * alineacion * cercania : TipoDeUnidad.VelocidadCrucero;
+        float velocidadDeseada = Math.Max(TipoDeUnidad.VelocidadMinima, velocidadSegunTipo);
         float aumentoMaximo = segundos * Escala.AceleracionAKmh(TipoDeUnidad.Aceleracion);
         VelocidadActual = Math.Min(velocidadDeseada, VelocidadActual + aumentoMaximo);
 

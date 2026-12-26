@@ -42,11 +42,26 @@ public class UnidadPruebas
         float velocidad = 240 + 2 * Escala.AceleracionAKmh(7);
         float distancia = 2 * Escala.KmhAMetros(velocidad);
 
-        avion.MoverHacia(new Vector2(1000, 0));
+        avion.MoverHacia(new Vector2(10000, 0));
         avion.Avanzar(2);
 
         Assert.Equal(distancia, avion.Posicion.X, 2);
         Assert.Equal(velocidad, avion.VelocidadActual, 2);
+    }
+
+    [Fact]
+    public void F16_VuelaEnCirculosAlLlegar()
+    {
+        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        avion.MoverHacia(new Vector2(500, 0));
+        
+        for (int cuadro = 0; cuadro < 3600; cuadro++)
+        {
+            avion.Avanzar(1f / 60);
+        }
+
+        float distancia = Vector2.Distance(avion.Posicion, avion.Destino);
+        Assert.InRange(distancia, 200, 225);
     }
 
     [Fact]
