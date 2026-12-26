@@ -65,5 +65,6 @@ public partial class UnidadVisual : Node3D
 				_unidad.MoverHacia(new System.Numerics.Vector2(punto.Value.X, punto.Value.Z));
 			}
 		}
+		
 	}
 }
