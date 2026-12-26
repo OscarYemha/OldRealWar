@@ -24,11 +24,7 @@ public partial class UnidadVisual : Node3D
 
 		Position = new Vector3(_unidad.Posicion.X, AlturaVuelo, _unidad.Posicion.Y);
 
-		Vector3 destino = new Vector3(_unidad.Destino.X, AlturaVuelo, _unidad.Destino.Y);
-		if (Position != destino)
-		{
-			LookAt(destino);	
-		}
+		RotationDegrees = new Vector3(0, -_unidad.Rumbo - 90, 0);
 
 		_rotorPrincipalHelicoptero.RotateY(20 * (float)delta);
 		_rotorColaHelicoptero.RotateX(20 * (float)delta);

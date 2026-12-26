@@ -19,6 +19,7 @@ public class Unidad
     public bool EstaVivo => Vida > 0;
     public Vector2 Posicion { get; private set; }
     public Vector2 Destino { get; private set; }
+    public float Rumbo { get; private set; }
 
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion)
     {
@@ -56,7 +57,18 @@ public class Unidad
         }
 
         Vector2 direccion = Vector2.Normalize(Destino - Posicion);
-        Posicion += direccion * distanciaRecorrida;
+
+        float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
+        float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
+        Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
+        
+        float radianes = Rumbo * MathF.PI / 180;
+        Vector2 frente = new Vector2(MathF.Cos(radianes), MathF.Sin(radianes));
+        float alineacion = Math.Max(0, Vector2.Dot(frente, direccion));
+
+        float velocidad = Math.Max(TipoDeUnidad.VelocidadMinima, TipoDeUnidad.VelocidadCrucero * alineacion);
+
+        Posicion += frente * segundos * Escala.KmhAMetros(velocidad);
     }
 
 };
