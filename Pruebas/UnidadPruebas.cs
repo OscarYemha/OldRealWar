@@ -50,6 +50,20 @@ public class UnidadPruebas
     }
 
     [Fact]
+    public void F16_VuelaDerechoAlDestino()
+    {
+        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        avion.MoverHacia(new Vector2(1000, 0));
+        
+        for (int cuadro = 0; cuadro < 300; cuadro++)
+        {
+            avion.Avanzar(1f / 60);
+        }
+        
+        Assert.Equal(0, avion.Posicion.Y, 2);
+    }
+
+    [Fact]
     public void F16_VuelaEnCirculosAlLlegar()
     {
         var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);

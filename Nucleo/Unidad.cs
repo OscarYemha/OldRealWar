@@ -22,6 +22,8 @@ public class Unidad
     public Vector2 Destino { get; private set; }
     public float Rumbo { get; private set; }
     public float VelocidadActual { get; private set; }
+    public const float RadioDeLlegada = 10f;
+    private bool _enEspera;
 
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion)
     {
@@ -46,6 +48,7 @@ public class Unidad
     public void MoverHacia(Vector2 destino)
     {
         Destino = destino;
+        _enEspera = false;
     }
 
     public void Avanzar(float segundos)
@@ -64,7 +67,11 @@ public class Unidad
 
         float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
 
-        if (!TipoDeUnidad.PuedeDetenerse)
+        if (!TipoDeUnidad.PuedeDetenerse && distanciaRestante <= RadioDeLlegada)
+        {
+            _enEspera = true;
+        }
+        if(_enEspera)
         {
             float proporcion = TipoDeUnidad.RadioDeGiro * 1.2f / distanciaRestante;
             rumboDeseado += Math.Min(150, 90 * proporcion * proporcion);
