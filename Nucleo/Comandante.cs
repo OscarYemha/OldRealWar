@@ -25,4 +25,9 @@ public class Comandante
             unidad.MoverHacia(destino);
         }
     }
+
+    public bool EstaSeleccionada(Unidad unidad)
+    {
+        return _seleccionadas.Contains(unidad);
+    }
 }

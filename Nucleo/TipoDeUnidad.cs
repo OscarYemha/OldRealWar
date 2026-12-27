@@ -7,11 +7,12 @@ public enum Categoria
 {
     Caza,
     Bombardero,
-    Helicoptero
+    Helicoptero,
+    TransporteAereo
 };
 
 // Velocidades estan en Km/h y Blindaje va de 0 a 1.
-public record TipoDeUnidad(string Nombre, Categoria Categoria, float Blindaje, float VelocidadMinima, float VelocidadCrucero, float VelocidadMaxima, float Aceleracion, float VelocidadDeGiro, float InclinacionMaxima, float DistanciaDeDeteccion, float EcoRadar, IReadOnlyList<Armamento> Armamentos)
+public record TipoDeUnidad(string Nombre, Categoria Categoria, float Blindaje, float Envergadura, float VelocidadMinima, float VelocidadCrucero, float VelocidadMaxima, float Aceleracion, float VelocidadDeGiro, float InclinacionMaxima, float DistanciaDeDeteccion, float EcoRadar, IReadOnlyList<Armamento> Armamentos)
 {
     public bool PuedeDetenerse => VelocidadMinima == 0;
 

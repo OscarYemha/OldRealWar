@@ -55,4 +55,16 @@ public partial class ComandanteVisual : Node
 		
 	}
 
+	public override void _Process(double delta)
+	{
+		UnidadVisual debajoDelMouse = BuscarUnidad(GetViewport().GetMousePosition());
+
+		Input.CursorShape puntero = debajoDelMouse != null ? Input.CursorShape.PointingHand : Input.CursorShape.Arrow;
+		Input.SetDefaultCursorShape(puntero);
+
+		foreach (UnidadVisual visual in GetTree().GetNodesInGroup("unidades"))
+		{
+			visual.MostrarMarcaSeleccionado(_comandante.EstaSeleccionada(visual.Unidad));
+		}
+	}
 }

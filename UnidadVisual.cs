@@ -11,6 +11,7 @@ public partial class UnidadVisual : Node3D
 	private Node3D _rotorColaHelicoptero;
 	private float _rumboAnterior;
 	private float _inclinacion;
+	private MeshInstance3D _marcaSeleccionado;
 
 	[Export]
 	public Modelo Modelo { get; set; } = Modelo.Apache;
@@ -23,6 +24,20 @@ public partial class UnidadVisual : Node3D
 
 		_rotorPrincipalHelicoptero = (Node3D)FindChild("Rotor_principal");
 		_rotorColaHelicoptero = (Node3D)FindChild("Rotor_cola");
+
+		float radio = _unidad.TipoDeUnidad.Envergadura * 0.75f;
+		_marcaSeleccionado = new MeshInstance3D
+		{
+			Mesh = new TorusMesh { InnerRadius = radio, OuterRadius = radio * 1.1f },
+			MaterialOverride = new StandardMaterial3D
+			{
+				AlbedoColor = Colors.LimeGreen,
+				ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded	
+			},
+			CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+			Visible = false
+		};
+		AddChild(_marcaSeleccionado);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -49,7 +64,12 @@ public partial class UnidadVisual : Node3D
 		}
 
 		RotationDegrees = new Vector3(0, -_unidad.Rumbo - 90, -_inclinacion);
+
+		_marcaSeleccionado.GlobalRotation = Vector3.Zero;
 	}
 
-	
+	public void MostrarMarcaSeleccionado(bool mostrar)
+	{
+		_marcaSeleccionado.Visible = mostrar;
+	}
 }

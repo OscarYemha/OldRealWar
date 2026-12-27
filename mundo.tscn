@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://be0lxnkufvre7" path="res://Camara.cs" id="1_fw4w5"]
 [ext_resource type="PackedScene" uid="uid://dgdvltxk1tupu" path="res://Modelos/Apache.glb" id="2_lgngo"]
 [ext_resource type="PackedScene" uid="uid://bgnfokjxe6r5i" path="res://Modelos/F-16.glb" id="4_otwa2"]
+[ext_resource type="PackedScene" uid="uid://dop80otmpva0x" path="res://Modelos/C-130.glb" id="5_5ckkb"]
 [ext_resource type="Script" uid="uid://dyli3am41lj0c" path="res://ComandanteVisual.cs" id="5_aou4a"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tdmk3"]
@@ -35,6 +36,13 @@ script = ExtResource("1_6ba58")
 Modelo = 0
 
 [node name="F-16" parent="F16" unique_id=1680770992 instance=ExtResource("4_otwa2")]
+
+[node name="C130" type="Node3D" parent="." unique_id=999800629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 15, 0)
+script = ExtResource("1_6ba58")
+Modelo = 3
+
+[node name="C-130" parent="C130" unique_id=1527198623 instance=ExtResource("5_5ckkb")]
 
 [node name="Comandante" type="Node" parent="." unique_id=1927293743]
 script = ExtResource("5_aou4a")
