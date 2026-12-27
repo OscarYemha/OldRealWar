@@ -4,7 +4,7 @@ using System;
 
 public partial class UnidadVisual : Node3D
 {
-	private const float AlturaVuelo = 15f;
+	private const float AlturaVuelo = 60f;
 	private Unidad _unidad;
 	public Unidad Unidad => _unidad;
 	private Node3D _rotorPrincipalHelicopteroApache;
