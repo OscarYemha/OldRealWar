@@ -16,11 +16,14 @@ public partial class UnidadVisual : Node3D
 	[Export]
 	public Modelo Modelo { get; set; } = Modelo.Apache;
 
+	[Export]
+	public EstadoDeVuelo EstadoInicial { get; set; } = EstadoDeVuelo.EnVuelo;
+
 	public override void _Ready()
 	{
 		AddToGroup("unidades");
 
-		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z));
+		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z), EstadoInicial);
 
 		_rotorPrincipalHelicopteroApache = (Node3D)FindChild("Rotor_principal");
 		_rotorColaHelicopteroApache = (Node3D)FindChild("Rotor_cola");

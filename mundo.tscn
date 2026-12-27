@@ -40,10 +40,12 @@ near = 1.0
 script = ExtResource("1_fw4w5")
 
 [node name="Apache" type="Node3D" parent="." unique_id=459253477]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0, -80)
 script = ExtResource("1_6ba58")
+EstadoInicial = 0
 
 [node name="Apache2" parent="Apache" unique_id=1611082685 instance=ExtResource("2_lgngo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="F16" type="Node3D" parent="." unique_id=235029976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 15, 0)

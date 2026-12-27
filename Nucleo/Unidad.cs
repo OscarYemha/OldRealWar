@@ -34,6 +34,7 @@ public class Unidad
     public float VelocidadActual { get; private set; }
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeVuelo = 60f;
+    public const float VelocidadDeAscenso = 10f;
     private bool _enEspera;
 
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo)
@@ -45,6 +46,24 @@ public class Unidad
         EstadoDeVuelo = estadoDeVuelo;
         VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
         Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : AlturaDeVuelo;
+    }
+
+    public void Despegar()
+    {
+        if (EstadoDeVuelo == EstadoDeVuelo.Estacionada)
+        {
+            EstadoDeVuelo = EstadoDeVuelo.Despegando;
+        }
+    }
+
+    private void Ascender(float segundos)
+    {
+        Altura = Math.Min(AlturaDeVuelo, Altura + segundos * VelocidadDeAscenso);
+
+        if (Altura == AlturaDeVuelo)
+        {
+            EstadoDeVuelo = EstadoDeVuelo.EnVuelo;
+        }
     }
 
     public void RecibirDanio(int cantidad)
@@ -62,10 +81,27 @@ public class Unidad
     {
         Destino = destino;
         _enEspera = false;
+
+        // TO-DO: sacar este if cuando los aviones despeguen desde la pista
+        if (TipoDeUnidad.PuedeDetenerse)
+        {
+            Despegar();
+        }
     }
 
     public void Avanzar(float segundos)
     {
+        if(EstadoDeVuelo == EstadoDeVuelo.Estacionada)
+        {
+            return;
+        }
+
+        if (EstadoDeVuelo == EstadoDeVuelo.Despegando)
+        {
+            Ascender(segundos);
+            return;
+        }
+
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
         float distanciaRestante = Vector2.Distance(Posicion, Destino);
 

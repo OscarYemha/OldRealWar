@@ -88,6 +88,19 @@ public class UnidadPruebas
     }
 
     [Fact]
+    public void Apache_DespegaAlRecibirOrden()
+    {
+        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+
+        helicoptero.MoverHacia(new Vector2(100, 0));
+        helicoptero.Avanzar(3);
+
+        Assert.Equal(EstadoDeVuelo.Despegando, helicoptero.EstadoDeVuelo);
+        Assert.Equal(new Vector2(0, 0), helicoptero.Posicion);
+        Assert.Equal(30, helicoptero.Altura, 1);
+    }
+
+    [Fact]
     public void Apache_NoSePasaDelDestino()
     {
         var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
