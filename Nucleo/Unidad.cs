@@ -36,6 +36,7 @@ public class Unidad
     public const float AlturaDeVuelo = 60f;
     public const float VelocidadDeAscenso = 10f;
     private bool _enEspera;
+    private bool _aterrizaAlLlegar;
 
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo)
     {
@@ -50,7 +51,7 @@ public class Unidad
 
     public void Despegar()
     {
-        if (EstadoDeVuelo == EstadoDeVuelo.Estacionada)
+        if (EstadoDeVuelo == EstadoDeVuelo.Estacionada || EstadoDeVuelo == EstadoDeVuelo.Aterrizando)
         {
             EstadoDeVuelo = EstadoDeVuelo.Despegando;
         }
@@ -64,6 +65,22 @@ public class Unidad
         {
             EstadoDeVuelo = EstadoDeVuelo.EnVuelo;
         }
+    }
+
+    private void Descender(float segundos)
+    {
+        Altura = Math.Max(0, Altura - segundos * VelocidadDeAscenso);
+
+        if (Altura == 0)
+        {
+            EstadoDeVuelo = EstadoDeVuelo.Estacionada;
+        }
+    }
+
+    public void Aterrizar(Vector2 lugar)
+    {
+        MoverHacia(lugar);
+        _aterrizaAlLlegar = true;
     }
 
     public void RecibirDanio(int cantidad)
@@ -81,6 +98,7 @@ public class Unidad
     {
         Destino = destino;
         _enEspera = false;
+        _aterrizaAlLlegar = false;
 
         // TO-DO: sacar este if cuando los aviones despeguen desde la pista
         if (TipoDeUnidad.PuedeDetenerse)
@@ -91,7 +109,7 @@ public class Unidad
 
     public void Avanzar(float segundos)
     {
-        if(EstadoDeVuelo == EstadoDeVuelo.Estacionada)
+        if (EstadoDeVuelo == EstadoDeVuelo.Estacionada)
         {
             return;
         }
@@ -102,6 +120,12 @@ public class Unidad
             return;
         }
 
+        if (EstadoDeVuelo == EstadoDeVuelo.Aterrizando)
+        {
+            Descender(segundos);
+            return;
+        }
+
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
         float distanciaRestante = Vector2.Distance(Posicion, Destino);
 
@@ -109,6 +133,12 @@ public class Unidad
         {
             Posicion = Destino;
             VelocidadActual = TipoDeUnidad.VelocidadMinima;
+
+            if (_aterrizaAlLlegar)
+            {
+                EstadoDeVuelo = EstadoDeVuelo.Aterrizando;
+            }
+
             return;
         }
 
