@@ -7,8 +7,9 @@ public partial class UnidadVisual : Node3D
 	private const float AlturaVuelo = 15f;
 	private Unidad _unidad;
 	public Unidad Unidad => _unidad;
-	private Node3D _rotorPrincipalHelicoptero;
-	private Node3D _rotorColaHelicoptero;
+	private Node3D _rotorPrincipalHelicopteroApache;
+	private Node3D _rotorColaHelicopteroApache;
+	private Godot.Collections.Array<Node> _helices;
 	private float _rumboAnterior;
 	private float _inclinacion;
 	private MeshInstance3D _marcaSeleccionado;
@@ -22,8 +23,10 @@ public partial class UnidadVisual : Node3D
 
 		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z));
 
-		_rotorPrincipalHelicoptero = (Node3D)FindChild("Rotor_principal");
-		_rotorColaHelicoptero = (Node3D)FindChild("Rotor_cola");
+		_rotorPrincipalHelicopteroApache = (Node3D)FindChild("Rotor_principal");
+		_rotorColaHelicopteroApache = (Node3D)FindChild("Rotor_cola");
+
+		_helices = FindChildren("Helice_*");
 
 		float radio = _unidad.TipoDeUnidad.Envergadura * 0.75f;
 		_marcaSeleccionado = new MeshInstance3D
@@ -57,10 +60,15 @@ public partial class UnidadVisual : Node3D
 		float inclinacionDeseada = _unidad.TipoDeUnidad.InclinacionMaxima * giro * avance;
 		_inclinacion = Mathf.Lerp(_inclinacion, inclinacionDeseada, 4 * (float)delta);
 
-		if (_rotorPrincipalHelicoptero != null)
+		if (_rotorPrincipalHelicopteroApache != null)
 		{
-			_rotorPrincipalHelicoptero.RotateY(20 * (float)delta);
-			_rotorColaHelicoptero.RotateX(20 * (float)delta);
+			_rotorPrincipalHelicopteroApache.RotateY(20 * (float)delta);
+			_rotorColaHelicopteroApache.RotateX(20 * (float)delta);
+		}
+
+		foreach (Node3D helice in _helices)
+		{
+			helice.RotateZ(20 * (float)delta);
 		}
 
 		RotationDegrees = new Vector3(0, -_unidad.Rumbo - 90, -_inclinacion);
