@@ -10,6 +10,14 @@ public enum Bando
     Enemigo
 };
 
+public enum EstadoDeVuelo
+{
+    Estacionada,
+    Despegando,
+    EnVuelo,
+    Aterrizando
+}
+
 public class Unidad
 {
     public TipoDeUnidad TipoDeUnidad { get; }
@@ -22,19 +30,21 @@ public class Unidad
     public Vector2 Destino { get; private set; }
     public float Rumbo { get; private set; }
     public float Altura { get; private set; }
+    public EstadoDeVuelo EstadoDeVuelo { get; private set; }
     public float VelocidadActual { get; private set; }
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeVuelo = 60f;
     private bool _enEspera;
 
-    public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion)
+    public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo)
     {
         TipoDeUnidad = tipoDeUnidad;
         Bando = bando;
         Posicion = posicion;
         Destino = posicion;
-        VelocidadActual = tipoDeUnidad.VelocidadMinima;
-        Altura = AlturaDeVuelo;
+        EstadoDeVuelo = estadoDeVuelo;
+        VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
+        Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : AlturaDeVuelo;
     }
 
     public void RecibirDanio(int cantidad)

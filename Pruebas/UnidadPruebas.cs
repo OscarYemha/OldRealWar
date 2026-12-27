@@ -39,7 +39,7 @@ public class UnidadPruebas
     {
         var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
-        float velocidad = 240 + 2 * Escala.AceleracionAKmh(7);
+        float velocidad = Catalogo.F16.VelocidadCrucero;
         float distancia = 2 * Escala.KmhAMetros(velocidad);
 
         avion.MoverHacia(new Vector2(10000, 0));
@@ -59,7 +59,7 @@ public class UnidadPruebas
         {
             avion.Avanzar(1f / 60);
         }
-        
+
         Assert.Equal(0, avion.Posicion.Y, 2);
     }
 
@@ -76,6 +76,15 @@ public class UnidadPruebas
 
         float distancia = Vector2.Distance(avion.Posicion, avion.Destino);
         Assert.InRange(distancia, 200, 225);
+    }
+
+    [Fact]
+    public void F16_EstacionadoArrancaQuietoEnElPiso()
+    {
+        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+
+        Assert.Equal(0, avion.Altura);
+        Assert.Equal(0, avion.VelocidadActual);
     }
 
     [Fact]
