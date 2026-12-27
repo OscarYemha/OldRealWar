@@ -4,7 +4,6 @@ using System;
 
 public partial class UnidadVisual : Node3D
 {
-	private const float AlturaVuelo = 60f;
 	private Unidad _unidad;
 	public Unidad Unidad => _unidad;
 	private Node3D _rotorPrincipalHelicopteroApache;
@@ -48,7 +47,7 @@ public partial class UnidadVisual : Node3D
 	{
 		_unidad.Avanzar((float)delta);
 
-		Position = new Vector3(_unidad.Posicion.X, AlturaVuelo, _unidad.Posicion.Y);
+		Position = new Vector3(_unidad.Posicion.X, _unidad.Altura, _unidad.Posicion.Y);
 
 		float gradosGirados = _unidad.Rumbo - _rumboAnterior;
 		_rumboAnterior = _unidad.Rumbo;

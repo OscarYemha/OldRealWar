@@ -14,6 +14,15 @@ albedo_color = Color(0.35686275, 0.41960785, 0.22745098, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_tdmk3"]
 size = Vector2(4000, 4000)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0oi55"]
+
+[sub_resource type="Sky" id="Sky_pfhxm"]
+sky_material = SubResource("ProceduralSkyMaterial_0oi55")
+
+[sub_resource type="Environment" id="Environment_2hh7m"]
+background_mode = 2
+sky = SubResource("Sky_pfhxm")
+
 [node name="Mundo" type="Node3D" unique_id=2086359277]
 
 [node name="Piso" type="MeshInstance3D" parent="." unique_id=2103289417]
@@ -54,3 +63,6 @@ Modelo = 3
 script = ExtResource("5_aou4a")
 
 [node name="Aeropuerto2" parent="." unique_id=1411082324 instance=ExtResource("7_2hh7m")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1991961994]
+environment = SubResource("Environment_2hh7m")
