@@ -5,8 +5,8 @@ using System;
 public partial class UnidadVisual : Node3D
 {
 	private const float AlturaVuelo = 15f;
-
 	private Unidad _unidad;
+	public Unidad Unidad => _unidad;
 	private Node3D _rotorPrincipalHelicoptero;
 	private Node3D _rotorColaHelicoptero;
 	private float _rumboAnterior;
@@ -17,6 +17,8 @@ public partial class UnidadVisual : Node3D
 
 	public override void _Ready()
 	{
+		AddToGroup("unidades");
+
 		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z));
 
 		_rotorPrincipalHelicoptero = (Node3D)FindChild("Rotor_principal");
@@ -49,22 +51,5 @@ public partial class UnidadVisual : Node3D
 		RotationDegrees = new Vector3(0, -_unidad.Rumbo - 90, -_inclinacion);
 	}
 
-	public override void _UnhandledInput(InputEvent evento)
-	{
-		if (evento is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } clic)
-		{
-			Camera3D camara = GetViewport().GetCamera3D();
-			Vector3 origen = camara.ProjectRayOrigin(clic.Position);
-			Vector3 direccion = camara.ProjectRayNormal(clic.Position);
-
-			Plane suelo = new Plane(Vector3.Up, 0);
-			Vector3? punto = suelo.IntersectsRay(origen, direccion);
-
-			if (punto != null)
-			{
-				_unidad.MoverHacia(new System.Numerics.Vector2(punto.Value.X, punto.Value.Z));
-			}
-		}
-		
-	}
+	
 }
