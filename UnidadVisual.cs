@@ -13,6 +13,9 @@ public partial class UnidadVisual : Node3D
 	private float _inclinacion;
 	private const float NarizArriba = 15f;
 	private float _cabeceo;
+	private const float AlturaDelTren = 30f;
+	private AnimationPlayer _animacion;
+	private bool _trenGuardado;
 	private MeshInstance3D _marcaSeleccionado;
 
 	[Export]
@@ -45,6 +48,8 @@ public partial class UnidadVisual : Node3D
 			Visible = false
 		};
 		AddChild(_marcaSeleccionado);
+
+		_animacion = FindChild("AnimationPlayer") as AnimationPlayer;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -83,6 +88,21 @@ public partial class UnidadVisual : Node3D
 		RotationDegrees = new Vector3(_cabeceo, -_unidad.Rumbo - 90, -_inclinacion);
 
 		_marcaSeleccionado.GlobalRotation = Vector3.Zero;
+
+		bool deberiaRetraerTrenAterrizaje = _unidad.Altura > AlturaDelTren;
+		if (_animacion != null && deberiaRetraerTrenAterrizaje != _trenGuardado)
+		{
+			if (deberiaRetraerTrenAterrizaje)
+			{
+				_animacion.Play("Guardar_tren");
+			}
+			else
+			{
+				_animacion.PlayBackwards("Guardar_tren");
+			}
+
+			_trenGuardado = deberiaRetraerTrenAterrizaje;
+		}
 	}
 
 	public void MostrarMarcaSeleccionado(bool mostrar)
