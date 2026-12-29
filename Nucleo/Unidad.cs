@@ -73,7 +73,7 @@ public class Unidad
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
 
-        if (VelocidadActual >= TipoDeUnidad.VelocidadMinima)
+        if (VelocidadActual >= TipoDeUnidad.VelocidadDeDespegue)
         {
             Ascender(segundos);
         }
