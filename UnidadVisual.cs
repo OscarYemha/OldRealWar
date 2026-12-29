@@ -11,7 +11,8 @@ public partial class UnidadVisual : Node3D
 	private Godot.Collections.Array<Node> _helices;
 	private float _rumboAnterior;
 	private float _inclinacion;
-	private const float NarizArriba = 15f;
+	private const float NarizArribaAvion = 15f;
+	private const float NarizAbajoHelicoptero = 12f;
 	private float _cabeceo;
 	private const float AlturaDelTren = 30f;
 	private AnimationPlayer _animacion;
@@ -82,7 +83,16 @@ public partial class UnidadVisual : Node3D
 		}
 
 		
-		float cabeceoDeseado = !_unidad.TipoDeUnidad.PuedeDetenerse && _unidad.EstadoDeVuelo == EstadoDeVuelo.Despegando && _unidad.VelocidadActual >= _unidad.TipoDeUnidad.VelocidadDeDespegue * 0.95f ? NarizArriba : 0;
+		float cabeceoDeseado = 0;
+		if (_unidad.TipoDeUnidad.PuedeDetenerse)
+		{
+			cabeceoDeseado = - NarizAbajoHelicoptero * avance;
+		}
+		else if (_unidad.EstadoDeVuelo == EstadoDeVuelo.Despegando && _unidad.VelocidadActual >= _unidad.TipoDeUnidad.VelocidadDeDespegue * 0.95f)
+		{
+			cabeceoDeseado = NarizArribaAvion;
+		}
+
 		_cabeceo = Mathf.Lerp(_cabeceo, cabeceoDeseado, 2f* (float)delta);
 		
 		RotationDegrees = new Vector3(_cabeceo, -_unidad.Rumbo - 90, -_inclinacion);
