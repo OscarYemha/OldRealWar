@@ -38,6 +38,8 @@ public class Unidad
     private const float AlturaDeSalidaHelicoptero = 20f;
     private bool _enEspera;
     private bool _aterrizaAlLlegar;
+    private const float TiempoDeArranqueMotor = 3f;
+    public float Potencia { get; private set; }
 
     private Vector2 Frente
     {
@@ -57,6 +59,7 @@ public class Unidad
         EstadoDeVuelo = estadoDeVuelo;
         VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
         Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : AlturaDeVuelo;
+        Potencia = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : 1;
     }
 
     public void Despegar()
@@ -65,6 +68,14 @@ public class Unidad
         {
             EstadoDeVuelo = EstadoDeVuelo.Despegando;
         }
+    }
+
+    private void ActualizarPotencia(float segundos)
+    {
+        float potenciaDeseada = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : 1;
+        float cambioMaximo = segundos / TiempoDeArranqueMotor;
+
+        Potencia += Math.Clamp(potenciaDeseada - Potencia, -cambioMaximo, cambioMaximo);
     }
 
     private void CarreraPorPista(float segundos)
@@ -128,6 +139,9 @@ public class Unidad
 
     public void Avanzar(float segundos)
     {
+        bool motorListo = Potencia == 1;
+        ActualizarPotencia(segundos);
+
         if (EstadoDeVuelo == EstadoDeVuelo.Estacionada)
         {
             return;
@@ -135,6 +149,11 @@ public class Unidad
 
         if (EstadoDeVuelo == EstadoDeVuelo.Despegando)
         {
+            if (!motorListo)
+            {
+                return;
+            }
+
             if (TipoDeUnidad.PuedeDetenerse)
             {
                 Ascender(segundos);

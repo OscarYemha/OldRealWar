@@ -66,6 +66,7 @@ public partial class UnidadVisual : Node3D
 		float giroMaximo = (float)delta * Escala.GiroAEscala(_unidad.TipoDeUnidad.VelocidadDeGiro);
 		float giro = gradosGirados / giroMaximo;
 		float avance = _unidad.VelocidadActual / _unidad.TipoDeUnidad.VelocidadCrucero;
+		float giroDeRotoresYHelices = 20 * _unidad.Potencia * (float)delta;
 
 		float inclinacionDeseada = _unidad.TipoDeUnidad.InclinacionMaxima * giro * avance;
 		_inclinacion = Mathf.Lerp(_inclinacion, inclinacionDeseada, 4 * (float)delta);
@@ -73,13 +74,13 @@ public partial class UnidadVisual : Node3D
 		
 		if (_rotorPrincipalHelicopteroApache != null)
 		{
-			_rotorPrincipalHelicopteroApache.RotateY(20 * (float)delta);
-			_rotorColaHelicopteroApache.RotateX(20 * (float)delta);
+			_rotorPrincipalHelicopteroApache.RotateY(giroDeRotoresYHelices);
+			_rotorColaHelicopteroApache.RotateX(giroDeRotoresYHelices);
 		}
 
 		foreach (Node3D helice in _helices)
 		{
-			helice.RotateZ(20 * (float)delta);
+			helice.RotateZ(giroDeRotoresYHelices);
 		}
 
 		

@@ -92,6 +92,7 @@ public class UnidadPruebas
     {
         var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
         avion.MoverHacia(new Vector2(1000, 0));
+        avion.Avanzar(3);   // arranca el motor
 
         avion.Avanzar(5);
         Assert.Equal(0, avion.Altura);
@@ -113,6 +114,7 @@ public class UnidadPruebas
         var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
 
         helicoptero.MoverHacia(new Vector2(500, 0));
+        helicoptero.Avanzar(3);   // arranca el motor
         helicoptero.Avanzar(1);
 
         Assert.Equal(10, helicoptero.Altura);
