@@ -35,6 +35,7 @@ public class Unidad
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeVuelo = 60f;
     public const float VelocidadDeAscenso = 10f;
+    private const float AlturaDeSalidaHelicoptero = 20f;
     private bool _enEspera;
     private bool _aterrizaAlLlegar;
 
@@ -137,12 +138,16 @@ public class Unidad
             if (TipoDeUnidad.PuedeDetenerse)
             {
                 Ascender(segundos);
+                if (Altura < AlturaDeSalidaHelicoptero)
+                {
+                    return;
+                }
             }
             else
             {
                 CarreraPorPista(segundos);
+                return;
             }
-            return;
         }
 
         if (EstadoDeVuelo == EstadoDeVuelo.Aterrizando)

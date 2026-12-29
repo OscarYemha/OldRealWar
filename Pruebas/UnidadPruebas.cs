@@ -112,12 +112,16 @@ public class UnidadPruebas
     {
         var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
 
-        helicoptero.MoverHacia(new Vector2(100, 0));
-        helicoptero.Avanzar(3);
+        helicoptero.MoverHacia(new Vector2(500, 0));
+        helicoptero.Avanzar(1);
 
-        Assert.Equal(EstadoDeVuelo.Despegando, helicoptero.EstadoDeVuelo);
+        Assert.Equal(10, helicoptero.Altura);
         Assert.Equal(new Vector2(0, 0), helicoptero.Posicion);
-        Assert.Equal(30, helicoptero.Altura, 1);
+        Assert.Equal(EstadoDeVuelo.Despegando, helicoptero.EstadoDeVuelo);
+
+        helicoptero.Avanzar(3);
+        Assert.True(helicoptero.Posicion.X > 0);
+        Assert.Equal(40, helicoptero.Altura);
     }
 
     [Fact]
