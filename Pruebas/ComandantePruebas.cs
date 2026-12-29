@@ -31,4 +31,30 @@ public class ComandantePruebas
 
         Assert.Equal(Vector2.Zero, avion.Destino);
     }
+
+    [Fact]
+    public void Aterrizar_CadaApacheVaAUnaPlazaDistinta()
+    {
+        var comandante = new Comandante();
+
+        var helicoptero1 = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero2 = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero3 = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        comandante.Seleccionar(helicoptero1);
+        comandante.SumarASeleccion(helicoptero2);
+        comandante.SumarASeleccion(helicoptero3);
+
+        var aeropuerto = new Aeropuerto(new Vector2(50, 50));
+
+        var plazaAeropuerto1 = new Vector2(100, 0);
+        var plazaAeropuerto2 = new Vector2(200, 0);
+        aeropuerto.AgregarPlaza(plazaAeropuerto1);
+        aeropuerto.AgregarPlaza(plazaAeropuerto2);
+
+        comandante.OrdenarAterrizar(aeropuerto);
+
+        Assert.Equal(plazaAeropuerto1, helicoptero1.Destino);
+        Assert.Equal(plazaAeropuerto2, helicoptero2.Destino);
+        Assert.Equal(aeropuerto.Posicion, helicoptero3.Destino);
+    }
 }

@@ -13,6 +13,14 @@ public class Comandante
         _seleccionadas.Add(unidad);
     }
 
+    public void SumarASeleccion(Unidad unidad)
+    {
+        if (!EstaSeleccionada(unidad))
+        {
+            _seleccionadas.Add(unidad);
+        }
+    }
+
     public void Deseleccionar()
     {
         _seleccionadas.Clear();
@@ -29,5 +37,29 @@ public class Comandante
     public bool EstaSeleccionada(Unidad unidad)
     {
         return _seleccionadas.Contains(unidad);
+    }
+
+    public void OrdenarAterrizar(Aeropuerto aeropuerto)
+    {
+        foreach (Unidad unidad in _seleccionadas)
+        {
+            if (unidad.TipoDeUnidad.PuedeDetenerse)
+            {
+                PlazaAeropuerto plazaAeropuerto = aeropuerto.PedirPlaza(unidad);
+
+                if (plazaAeropuerto != null)
+                {
+                    unidad.Aterrizar(plazaAeropuerto.Posicion);
+                }
+                else
+                {
+                    unidad.MoverHacia(aeropuerto.Posicion);
+                }
+            }
+            else
+            {
+                unidad.MoverHacia(aeropuerto.Posicion);
+            }
+        }
     }
 }
