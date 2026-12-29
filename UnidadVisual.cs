@@ -11,6 +11,8 @@ public partial class UnidadVisual : Node3D
 	private Godot.Collections.Array<Node> _helices;
 	private float _rumboAnterior;
 	private float _inclinacion;
+	private const float NarizArriba = 12f;
+	private float _cabeceo;
 	private MeshInstance3D _marcaSeleccionado;
 
 	[Export]
@@ -62,6 +64,7 @@ public partial class UnidadVisual : Node3D
 		float inclinacionDeseada = _unidad.TipoDeUnidad.InclinacionMaxima * giro * avance;
 		_inclinacion = Mathf.Lerp(_inclinacion, inclinacionDeseada, 4 * (float)delta);
 
+		
 		if (_rotorPrincipalHelicopteroApache != null)
 		{
 			_rotorPrincipalHelicopteroApache.RotateY(20 * (float)delta);
@@ -73,7 +76,11 @@ public partial class UnidadVisual : Node3D
 			helice.RotateZ(20 * (float)delta);
 		}
 
-		RotationDegrees = new Vector3(0, -_unidad.Rumbo - 90, -_inclinacion);
+		
+		float cabeceoDeseado = !_unidad.TipoDeUnidad.PuedeDetenerse && _unidad.EstadoDeVuelo == EstadoDeVuelo.Despegando && _unidad.Altura > 0 ? NarizArriba : 0;
+		_cabeceo = Mathf.Lerp(_cabeceo, cabeceoDeseado, (float)delta);
+		
+		RotationDegrees = new Vector3(_cabeceo, -_unidad.Rumbo - 90, -_inclinacion);
 
 		_marcaSeleccionado.GlobalRotation = Vector3.Zero;
 	}
