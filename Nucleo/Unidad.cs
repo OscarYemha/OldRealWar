@@ -38,6 +38,15 @@ public class Unidad
     private bool _enEspera;
     private bool _aterrizaAlLlegar;
 
+    private Vector2 Frente
+    {
+        get
+        {
+            float radianes = Rumbo * MathF.PI / 180;
+            return new Vector2(MathF.Cos(radianes), MathF.Sin(radianes));
+        }
+    }
+
     public Unidad(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo)
     {
         TipoDeUnidad = tipoDeUnidad;
@@ -54,6 +63,19 @@ public class Unidad
         if (EstadoDeVuelo == EstadoDeVuelo.Estacionada || EstadoDeVuelo == EstadoDeVuelo.Aterrizando)
         {
             EstadoDeVuelo = EstadoDeVuelo.Despegando;
+        }
+    }
+
+    private void CarreraPorPista(float segundos)
+    {
+        float aumentoMaximo = segundos * Escala.AceleracionDeDespegueAKmh(TipoDeUnidad.Aceleracion);
+        VelocidadActual = Math.Min(TipoDeUnidad.VelocidadCrucero, VelocidadActual + aumentoMaximo);
+
+        Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
+
+        if (VelocidadActual >= TipoDeUnidad.VelocidadMinima)
+        {
+            Ascender(segundos);
         }
     }
 
@@ -100,11 +122,7 @@ public class Unidad
         _enEspera = false;
         _aterrizaAlLlegar = false;
 
-        // TO-DO: sacar este if cuando los aviones despeguen desde la pista
-        if (TipoDeUnidad.PuedeDetenerse)
-        {
-            Despegar();
-        }
+        Despegar();
     }
 
     public void Avanzar(float segundos)
@@ -116,7 +134,14 @@ public class Unidad
 
         if (EstadoDeVuelo == EstadoDeVuelo.Despegando)
         {
-            Ascender(segundos);
+            if (TipoDeUnidad.PuedeDetenerse)
+            {
+                Ascender(segundos);
+            }
+            else
+            {
+                CarreraPorPista(segundos);
+            }
             return;
         }
 
@@ -159,9 +184,7 @@ public class Unidad
         float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
         Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
         
-        float radianes = Rumbo * MathF.PI / 180;
-        Vector2 frente = new Vector2(MathF.Cos(radianes), MathF.Sin(radianes));
-        float alineacion = Math.Max(0, Vector2.Dot(frente, direccion));
+        float alineacion = Math.Max(0, Vector2.Dot(Frente, direccion));
         float cercania = Math.Min(1, distanciaRestante / DistanciaDeFrenado);
 
         float velocidadSegunTipo = TipoDeUnidad.PuedeDetenerse ? TipoDeUnidad.VelocidadCrucero * alineacion * cercania : TipoDeUnidad.VelocidadCrucero;
@@ -169,7 +192,7 @@ public class Unidad
         float aumentoMaximo = segundos * Escala.AceleracionAKmh(TipoDeUnidad.Aceleracion);
         VelocidadActual = Math.Min(velocidadDeseada, VelocidadActual + aumentoMaximo);
 
-        Posicion += frente * segundos * Escala.KmhAMetros(VelocidadActual);
+        Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
     }
 
 };

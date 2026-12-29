@@ -88,6 +88,26 @@ public class UnidadPruebas
     }
 
     [Fact]
+    public void F16_DespegaCorriendoPorLaPista()
+    {
+        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+        avion.MoverHacia(new Vector2(1000, 0));
+
+        avion.Avanzar(5);
+        Assert.Equal(0, avion.Altura);
+        Assert.True(avion.Posicion.X > 0);
+        Assert.Equal(EstadoDeVuelo.Despegando, avion.EstadoDeVuelo);
+
+        avion.Avanzar(5);
+        Assert.Equal(50, avion.Altura);
+        Assert.True(avion.VelocidadActual > 240);
+
+        avion.Avanzar(1);
+        Assert.Equal(60, avion.Altura);
+        Assert.Equal(EstadoDeVuelo.EnVuelo, avion.EstadoDeVuelo);
+    }
+
+    [Fact]
     public void Apache_DespegaAlRecibirOrden()
     {
         var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
