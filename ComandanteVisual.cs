@@ -22,6 +22,19 @@ public partial class ComandanteVisual : Node
         return null;
     }
 
+	private AeropuertoVisual BuscarAeropuerto(System.Numerics.Vector2 punto)
+	{
+		foreach (AeropuertoVisual visual in GetTree().GetNodesInGroup("aeropuertos"))
+		{
+			if (visual.Aeropuerto.Contiene(punto))
+			{
+				return visual;
+			}
+		}
+
+		return null;
+	}
+
     public override void _UnhandledInput(InputEvent evento)
 	{
 		if (evento is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } clic)
@@ -30,7 +43,15 @@ public partial class ComandanteVisual : Node
 
 			if (visual != null)
 			{
-				_comandante.Seleccionar(visual.Unidad);
+				if (clic.ShiftPressed)
+				{
+					_comandante.SumarASeleccion(visual.Unidad);
+				}
+				else
+				{
+					_comandante.Seleccionar(visual.Unidad);				
+				}
+				
 				return;
 			}
 
@@ -41,9 +62,20 @@ public partial class ComandanteVisual : Node
 			Plane suelo = new Plane(Vector3.Up, 0);
 			Vector3? punto = suelo.IntersectsRay(origen, direccion);
 
+
 			if (punto != null)
 			{
-				_comandante.OrdenarMover(new System.Numerics.Vector2(punto.Value.X, punto.Value.Z));
+				var destino = new System.Numerics.Vector2(punto.Value.X, punto.Value.Z);
+				AeropuertoVisual aeropuerto = BuscarAeropuerto(destino);
+
+				if (aeropuerto != null)
+				{
+					_comandante.OrdenarAterrizar(aeropuerto.Aeropuerto);
+				}
+				else
+				{
+					_comandante.OrdenarMover(destino);
+				}
 			}
 		}
 
@@ -67,4 +99,5 @@ public partial class ComandanteVisual : Node
 			visual.MostrarMarcaSeleccionado(_comandante.EstaSeleccionada(visual.Unidad));
 		}
 	}
+
 }

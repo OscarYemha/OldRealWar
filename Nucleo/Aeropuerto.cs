@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Collections.Generic;
+using System;
 
 namespace OldRealWar.Nucleo;
 
@@ -7,6 +8,10 @@ public class Aeropuerto
 {
     private readonly List<PlazaAeropuerto> _plazas = new();
     public Vector2 Posicion { get; }
+
+    public const float MedioAncho = 600f;
+    public const float LimiteFondo = -260f;
+    public const float LimiteFrente = 120f;
 
     public Aeropuerto(Vector2 posicion)
     {
@@ -38,5 +43,14 @@ public class Aeropuerto
         }
 
         return null;
+    }
+
+    public bool Contiene(Vector2 punto)
+    {
+        Vector2 distancia = punto - Posicion;
+
+        return Math.Abs(distancia.X) <= MedioAncho
+            && distancia.Y >= LimiteFondo
+            && distancia.Y <= LimiteFrente;
     }
 }

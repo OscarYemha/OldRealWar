@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dop80otmpva0x" path="res://Modelos/C-130.glb" id="5_5ckkb"]
 [ext_resource type="Script" uid="uid://dyli3am41lj0c" path="res://ComandanteVisual.cs" id="5_aou4a"]
 [ext_resource type="PackedScene" uid="uid://d4dd10xsq2o12" path="res://Modelos/Aeropuerto.glb" id="7_2hh7m"]
+[ext_resource type="Script" uid="uid://d1u2m4xmh7tv1" path="res://AeropuertoVisual.cs" id="8_t8jxu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ckkb"]
 albedo_color = Color(0.35686275, 0.41960785, 0.22745098, 1)
@@ -40,11 +41,19 @@ near = 1.0
 script = ExtResource("1_fw4w5")
 
 [node name="Apache" type="Node3D" parent="." unique_id=459253477]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0, -80)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -378, 0, -57)
 script = ExtResource("1_6ba58")
 EstadoInicial = 0
 
-[node name="Apache2" parent="Apache" unique_id=1611082685 instance=ExtResource("2_lgngo")]
+[node name="Apache" parent="Apache" unique_id=1611082685 instance=ExtResource("2_lgngo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Apache2" type="Node3D" parent="." unique_id=522732175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -378, 0, -103)
+script = ExtResource("1_6ba58")
+EstadoInicial = 0
+
+[node name="Apache" parent="Apache2" unique_id=983723365 instance=ExtResource("2_lgngo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="F16" type="Node3D" parent="." unique_id=235029976]
@@ -64,7 +73,8 @@ Modelo = 3
 [node name="Comandante" type="Node" parent="." unique_id=1927293743]
 script = ExtResource("5_aou4a")
 
-[node name="Aeropuerto2" parent="." unique_id=1411082324 instance=ExtResource("7_2hh7m")]
+[node name="Aeropuerto" parent="." unique_id=1411082324 instance=ExtResource("7_2hh7m")]
+script = ExtResource("8_t8jxu")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1991961994]
 environment = SubResource("Environment_2hh7m")
