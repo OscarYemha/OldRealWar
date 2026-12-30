@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://pmg2s5j1xtdx" path="res://UnidadVisual.cs" id="1_6ba58"]
 [ext_resource type="Script" uid="uid://be0lxnkufvre7" path="res://Camara.cs" id="1_fw4w5"]
 [ext_resource type="PackedScene" uid="uid://dgdvltxk1tupu" path="res://Modelos/Apache.glb" id="2_lgngo"]
+[ext_resource type="AudioStream" uid="uid://denrynxb1vxvx" path="res://Sonidos/motor-apache.ogg" id="3_57gmc"]
 [ext_resource type="PackedScene" uid="uid://bgnfokjxe6r5i" path="res://Modelos/F-16.glb" id="4_otwa2"]
+[ext_resource type="AudioStream" uid="uid://cnwqvif8irm7v" path="res://Sonidos/motor-f117.ogg" id="5_0crsg"]
 [ext_resource type="PackedScene" uid="uid://dop80otmpva0x" path="res://Modelos/C-130.glb" id="5_5ckkb"]
 [ext_resource type="Script" uid="uid://dyli3am41lj0c" path="res://ComandanteVisual.cs" id="5_aou4a"]
 [ext_resource type="PackedScene" uid="uid://curtaoiwg53sq" path="res://Modelos/F-117.glb" id="6_pfhxm"]
 [ext_resource type="PackedScene" uid="uid://d4dd10xsq2o12" path="res://Modelos/Aeropuerto.glb" id="7_2hh7m"]
+[ext_resource type="AudioStream" uid="uid://dffwsot6rgcjj" path="res://Sonidos/motor-c130.ogg" id="7_5g5eo"]
 [ext_resource type="Script" uid="uid://d1u2m4xmh7tv1" path="res://AeropuertoVisual.cs" id="8_t8jxu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ckkb"]
@@ -45,6 +48,7 @@ script = ExtResource("1_fw4w5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -378, 0, -57)
 script = ExtResource("1_6ba58")
 EstadoInicial = 0
+SonidoDeMotor = ExtResource("3_57gmc")
 
 [node name="Apache" parent="Apache" unique_id=1611082685 instance=ExtResource("2_lgngo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -53,6 +57,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -378, 0, -103)
 script = ExtResource("1_6ba58")
 EstadoInicial = 0
+SonidoDeMotor = ExtResource("3_57gmc")
 
 [node name="Apache" parent="Apache2" unique_id=983723365 instance=ExtResource("2_lgngo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -62,6 +67,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -555, 0, 95)
 script = ExtResource("1_6ba58")
 Modelo = 0
 EstadoInicial = 0
+SonidoDeMotor = ExtResource("5_0crsg")
 
 [node name="F-16" parent="F16" unique_id=1680770992 instance=ExtResource("4_otwa2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
@@ -70,6 +76,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 15, 0)
 script = ExtResource("1_6ba58")
 Modelo = 3
+SonidoDeMotor = ExtResource("7_5g5eo")
 
 [node name="C-130" parent="C130" unique_id=1527198623 instance=ExtResource("5_5ckkb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.34, 0)
@@ -78,6 +85,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.34, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 15, 0)
 script = ExtResource("1_6ba58")
 Modelo = 1
+SonidoDeMotor = ExtResource("5_0crsg")
 
 [node name="F-117" parent="F117" unique_id=41994816 instance=ExtResource("6_pfhxm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)

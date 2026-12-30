@@ -27,6 +27,9 @@ public partial class UnidadVisual : Node3D
 	[Export]
 	public EstadoDeVuelo EstadoInicial { get; set; } = EstadoDeVuelo.EnVuelo;
 
+	[Export] public AudioStream SonidoDeMotor;
+	private AudioStreamPlayer3D _motor;
+
 	public override void _Ready()
 	{
 		AddToGroup("unidades");
@@ -60,6 +63,17 @@ public partial class UnidadVisual : Node3D
 		{
 			_llamaTobera.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
 		}
+
+		_motor = new AudioStreamPlayer3D();
+		if (SonidoDeMotor is AudioStreamOggVorbis ogg)
+		{
+			ogg.Loop = true;
+		}
+		_motor.Stream = SonidoDeMotor;
+		_motor.UnitSize = 60;
+		_motor.MaxDistance = 2000;
+		AddChild(_motor);
+		_motor.Play();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -132,6 +146,9 @@ public partial class UnidadVisual : Node3D
 			_llamaTobera.Visible = _largoDeLlamaDeTobera > 0.05f;
 			_llamaTobera.Scale = new Vector3(1, 1, MathF.Max(0.05f, _largoDeLlamaDeTobera));
 		}
+
+		_motor.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _unidad.Potencia));
+		_motor.PitchScale = Mathf.Lerp(0.5f, 1f, _unidad.Potencia);
 	}
 
 	public void MostrarMarcaSeleccionado(bool mostrar)
