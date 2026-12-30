@@ -44,6 +44,7 @@ public class Unidad
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeVuelo = 60f;
     public const float VelocidadDeAscenso = 10f;
+    public const float FrenadoEnVueloParaEntrarACircuitoAterrizaje = 40f;
     private const float AlturaDeSalidaHelicoptero = 20f;
     private bool _enEspera;
     private bool _aterrizaAlLlegar;
@@ -51,6 +52,9 @@ public class Unidad
     public float Potencia { get; private set; }
     public TramoDeCircuitoDeAterrizaje Tramo { get; private set; }
     private Pista _pista;
+    private float RadioDeGiroActual => Escala.KmhAMetros(VelocidadActual) / (Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro) * MathF.PI / 180);
+    public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
+    public const float FrenadoEnPista = 22f;
 
     private Vector2 Frente
     {
@@ -122,10 +126,29 @@ public class Unidad
         }
     }
 
+    private void DescenderEnCircuitoDeAterrizaje()
+    {
+        float distanciaAlPuntoDeToque = Vector2.Distance(Posicion, Destino);
+
+        if (Tramo == TramoDeCircuitoDeAterrizaje.Basica)
+        {
+            distanciaAlPuntoDeToque += Vector2.Distance(_pista.VirajeAFinal, _pista.PuntoDeToque);
+        }
+
+        Altura = Math.Min(Altura, AlturaDeVuelo * distanciaAlPuntoDeToque / DistanciaDeDescenso);
+    }
+
     public void Aterrizar(Vector2 lugar)
     {
         MoverHacia(lugar);
         _aterrizaAlLlegar = true;
+    }
+
+    private void TocarPista()
+    {
+        Altura = 0;
+        Tramo = TramoDeCircuitoDeAterrizaje.Ninguno;
+        EstadoDeVuelo = EstadoDeVuelo.Aterrizando;
     }
 
     public void EntrarAlCircuitoDeAterrizaje(Pista pista)
@@ -151,7 +174,7 @@ public class Unidad
 
             case TramoDeCircuitoDeAterrizaje.Basica:
                 Tramo = TramoDeCircuitoDeAterrizaje.Final;
-                Destino = _pista.Inicio;
+                Destino = _pista.PuntoDeToque;
                 break;
 
             case TramoDeCircuitoDeAterrizaje.Final:
@@ -218,13 +241,21 @@ public class Unidad
 
         if (EstadoDeVuelo == EstadoDeVuelo.Aterrizando)
         {
-            Descender(segundos);
+            if (TipoDeUnidad.PuedeDetenerse)
+            {
+                Descender(segundos);
+            }
+            else
+            {
+                FrenarEnPista(segundos);
+            }
+
             return;
         }
 
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
 
-        if (Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Vector2.Distance(Posicion, Destino) <= TipoDeUnidad.RadioDeGiro)
+        if (Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Vector2.Distance(Posicion, Destino) <= RadioDeGiroActual && Tramo != TramoDeCircuitoDeAterrizaje.Final)
         {
             SiguienteTramoDeCircuitoDeAterrizaje();
         }
@@ -248,7 +279,7 @@ public class Unidad
 
         float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
 
-        if (!TipoDeUnidad.PuedeDetenerse && distanciaRestante <= RadioDeLlegada)
+        if (!TipoDeUnidad.PuedeDetenerse && distanciaRestante <= RadioDeLlegada && Tramo == TramoDeCircuitoDeAterrizaje.Ninguno)
         {
             _enEspera = true;
         }
@@ -264,12 +295,44 @@ public class Unidad
         float alineacion = Math.Max(0, Vector2.Dot(Frente, direccion));
         float cercania = Math.Min(1, distanciaRestante / DistanciaDeFrenado);
 
-        float velocidadSegunTipo = TipoDeUnidad.PuedeDetenerse ? TipoDeUnidad.VelocidadCrucero * alineacion * cercania : TipoDeUnidad.VelocidadCrucero;
+        float velocidadSegunTipo = TipoDeUnidad.PuedeDetenerse ? TipoDeUnidad.VelocidadCrucero * alineacion * cercania : VelocidadDeTramoCircuitoDeAterrizaje;
         float velocidadDeseada = Math.Max(TipoDeUnidad.VelocidadMinima, velocidadSegunTipo);
         float aumentoMaximo = segundos * Escala.AceleracionAKmh(TipoDeUnidad.Aceleracion);
-        VelocidadActual = Math.Min(velocidadDeseada, VelocidadActual + aumentoMaximo);
+        float frenadoMaximo = TipoDeUnidad.PuedeDetenerse ? VelocidadActual : segundos * FrenadoEnVueloParaEntrarACircuitoAterrizaje;
+        VelocidadActual += Math.Clamp(velocidadDeseada - VelocidadActual, -frenadoMaximo, aumentoMaximo);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
+
+        if (Tramo == TramoDeCircuitoDeAterrizaje.Basica || Tramo == TramoDeCircuitoDeAterrizaje.Final)
+        {
+            DescenderEnCircuitoDeAterrizaje();
+        }
+
+        if (Tramo == TramoDeCircuitoDeAterrizaje.Final
+                && Vector2.Dot(Destino - Posicion, _pista.Direccion) <= 0)
+        {
+            TocarPista();
+        }
+
     }
 
+    private float VelocidadDeTramoCircuitoDeAterrizaje => Tramo switch
+    {
+        TramoDeCircuitoDeAterrizaje.Inicial => TipoDeUnidad.VelocidadMinima * 1.6f,
+        TramoDeCircuitoDeAterrizaje.Basica => TipoDeUnidad.VelocidadMinima * 1.4f,
+        TramoDeCircuitoDeAterrizaje.Final => TipoDeUnidad.VelocidadMinima * 1.3f,
+        _ => TipoDeUnidad.VelocidadCrucero
+    };
+
+    private void FrenarEnPista(float segundos)
+    {
+        VelocidadActual = Math.Max(0, VelocidadActual - segundos * FrenadoEnPista);
+
+        Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
+
+        if (VelocidadActual == 0)
+        {
+            EstadoDeVuelo = EstadoDeVuelo.Estacionada;
+        }
+    }
 };
