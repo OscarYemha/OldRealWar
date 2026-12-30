@@ -23,12 +23,8 @@ public enum TramoDeCircuitoDeAterrizaje
 public class Aeronave : Unidad
 {
     public const float DistanciaDeFrenado = 25f;
-    public Vector2 Posicion { get; private set; }
-    public Vector2 Destino { get; private set; }
-    public float Rumbo { get; private set; }
     public float Altura { get; private set; }
     public EstadoDeVuelo EstadoDeVuelo { get; private set; }
-    public float VelocidadActual { get; private set; }
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeVuelo = 60f;
     public const float VelocidadDeAscenso = 10f;
@@ -46,19 +42,8 @@ public class Aeronave : Unidad
     public const float VelocidadDeApoyo = 1.5f;
     private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
 
-    private Vector2 Frente
+    public Aeronave(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo) : base(tipoDeUnidad, bando, posicion)
     {
-        get
-        {
-            float radianes = Rumbo * MathF.PI / 180;
-            return new Vector2(MathF.Cos(radianes), MathF.Sin(radianes));
-        }
-    }
-
-    public Aeronave(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo) : base(tipoDeUnidad, bando)
-    {
-        Posicion = posicion;
-        Destino = posicion;
         EstadoDeVuelo = estadoDeVuelo;
         VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
         Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : AlturaDeVuelo;
@@ -174,9 +159,9 @@ public class Aeronave : Unidad
         }
     }
 
-    public void MoverHacia(Vector2 destino)
+    public override void MoverHacia(Vector2 destino)
     {
-        Destino = destino;
+        base.MoverHacia(destino);
         _enEspera = false;
         _aterrizaAlLlegar = false;
         Tramo = TramoDeCircuitoDeAterrizaje.Ninguno;
@@ -184,7 +169,7 @@ public class Aeronave : Unidad
         Despegar();
     }
 
-    public void Avanzar(float segundos)
+    public override void Avanzar(float segundos)
     {
         bool motorListo = Potencia == 1;
         ActualizarPotencia(segundos);

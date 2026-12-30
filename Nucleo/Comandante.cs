@@ -5,15 +5,15 @@ namespace OldRealWar.Nucleo;
 
 public class Comandante
 {
-    private readonly List<Aeronave> _seleccionadas = new();
+    private readonly List<Unidad> _seleccionadas = new();
 
-    public void Seleccionar(Aeronave unidad)
+    public void Seleccionar(Unidad unidad)
     {
         _seleccionadas.Clear();
         _seleccionadas.Add(unidad);
     }
 
-    public void SumarASeleccion(Aeronave unidad)
+    public void SumarASeleccion(Unidad unidad)
     {
         if (!EstaSeleccionada(unidad))
         {
@@ -34,31 +34,36 @@ public class Comandante
         }
     }
 
-    public bool EstaSeleccionada(Aeronave unidad)
+    public bool EstaSeleccionada(Unidad unidad)
     {
         return _seleccionadas.Contains(unidad);
     }
 
     public void OrdenarAterrizar(Aeropuerto aeropuerto)
     {
-        foreach (Aeronave unidad in _seleccionadas)
+        foreach (Unidad unidad in _seleccionadas)
         {
-            if (unidad.TipoDeUnidad.PuedeDetenerse)
+            if (unidad is not Aeronave aeronave)
             {
-                PlazaAeropuerto plazaAeropuerto = aeropuerto.PedirPlaza(unidad);
+                continue;
+            }
+
+            if (aeronave.TipoDeUnidad.PuedeDetenerse)
+            {
+                PlazaAeropuerto plazaAeropuerto = aeropuerto.PedirPlaza(aeronave);
 
                 if (plazaAeropuerto != null)
                 {
-                    unidad.Aterrizar(plazaAeropuerto.Posicion);
+                    aeronave.Aterrizar(plazaAeropuerto.Posicion);
                 }
                 else
                 {
-                    unidad.MoverHacia(aeropuerto.Posicion);
+                    aeronave.MoverHacia(aeropuerto.Posicion);
                 }
             }
             else
             {
-                unidad.EntrarAlCircuitoDeAterrizaje(aeropuerto.Pista);
+                aeronave.EntrarAlCircuitoDeAterrizaje(aeropuerto.Pista);
             }
         }
     }
