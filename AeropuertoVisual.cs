@@ -8,7 +8,13 @@ public partial class AeropuertoVisual : Node3D
 
     public override void _Ready()
     {
-        _aeropuerto = new Aeropuerto(new System.Numerics.Vector2(GlobalPosition.X, GlobalPosition.Z));
+		var oeste = (Node3D)FindChild("Pista_oeste");
+		var este = (Node3D)FindChild("Pista_este");
+
+		var pista = new Pista(
+			new System.Numerics.Vector2(oeste.GlobalPosition.X, oeste.GlobalPosition.Z), new System.Numerics.Vector2(este.GlobalPosition.X, este.GlobalPosition.Z));
+
+        _aeropuerto = new Aeropuerto(new System.Numerics.Vector2(GlobalPosition.X, GlobalPosition.Z), pista);
 
         foreach (Node nodo in FindChildren("Helipuerto_*"))
         {

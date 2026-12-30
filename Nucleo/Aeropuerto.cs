@@ -8,14 +8,16 @@ public class Aeropuerto
 {
     private readonly List<PlazaAeropuerto> _plazas = new();
     public Vector2 Posicion { get; }
+    public Pista Pista { get; }
 
     public const float MedioAncho = 600f;
     public const float LimiteFondo = -310f;
     public const float LimiteFrente = 120f;
 
-    public Aeropuerto(Vector2 posicion)
+    public Aeropuerto(Vector2 posicion, Pista pista = null)
     {
         Posicion = posicion;
+        Pista = pista;
     }
 
     public void AgregarPlaza(Vector2 posicion)

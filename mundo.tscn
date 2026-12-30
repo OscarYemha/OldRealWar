@@ -45,7 +45,7 @@ near = 1.0
 script = ExtResource("1_fw4w5")
 
 [node name="Apache" type="Node3D" parent="." unique_id=459253477]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -378, 0, -57)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -290, 0, -57)
 script = ExtResource("1_6ba58")
 EstadoInicial = 0
 SonidoDeMotor = ExtResource("3_57gmc")
@@ -54,7 +54,7 @@ SonidoDeMotor = ExtResource("3_57gmc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="Apache2" type="Node3D" parent="." unique_id=522732175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -378, 0, -103)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -290, 0, -103)
 script = ExtResource("1_6ba58")
 EstadoInicial = 0
 SonidoDeMotor = ExtResource("3_57gmc")
