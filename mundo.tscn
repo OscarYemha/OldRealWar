@@ -95,6 +95,7 @@ script = ExtResource("5_aou4a")
 
 [node name="Aeropuerto" parent="." unique_id=1411082324 instance=ExtResource("7_2hh7m")]
 script = ExtResource("8_t8jxu")
+metadata/_edit_lock_ = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1991961994]
 environment = SubResource("Environment_2hh7m")

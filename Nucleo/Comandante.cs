@@ -58,7 +58,7 @@ public class Comandante
             }
             else
             {
-                unidad.MoverHacia(aeropuerto.Posicion);
+                unidad.EntrarAlCircuitoDeAterrizaje(aeropuerto.Pista);
             }
         }
     }

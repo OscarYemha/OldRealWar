@@ -15,7 +15,16 @@ public enum EstadoDeVuelo
     Estacionada,
     Despegando,
     EnVuelo,
-    Aterrizando
+    Aterrizando,
+}
+
+public enum TramoDeCircuitoDeAterrizaje
+{
+    Ninguno,
+    HaciaInicial,
+    Inicial,
+    Basica,
+    Final
 }
 
 public class Unidad
@@ -40,6 +49,8 @@ public class Unidad
     private bool _aterrizaAlLlegar;
     private const float TiempoDeArranqueMotor = 3f;
     public float Potencia { get; private set; }
+    public TramoDeCircuitoDeAterrizaje Tramo { get; private set; }
+    private Pista _pista;
 
     private Vector2 Frente
     {
@@ -117,6 +128,41 @@ public class Unidad
         _aterrizaAlLlegar = true;
     }
 
+    public void EntrarAlCircuitoDeAterrizaje(Pista pista)
+    {
+        MoverHacia(pista.EntradaAInicial);
+        _pista = pista;
+        Tramo = TramoDeCircuitoDeAterrizaje.HaciaInicial;
+    }
+
+    private void SiguienteTramoDeCircuitoDeAterrizaje()
+    {
+        switch(Tramo)
+        {
+            case TramoDeCircuitoDeAterrizaje.HaciaInicial:
+                Tramo = TramoDeCircuitoDeAterrizaje.Inicial;
+                Destino = _pista.VirajeABasica;
+                break;
+            
+            case TramoDeCircuitoDeAterrizaje.Inicial:
+                Tramo = TramoDeCircuitoDeAterrizaje.Basica;
+                Destino = _pista.VirajeAFinal;
+                break;
+
+            case TramoDeCircuitoDeAterrizaje.Basica:
+                Tramo = TramoDeCircuitoDeAterrizaje.Final;
+                Destino = _pista.Inicio;
+                break;
+
+            case TramoDeCircuitoDeAterrizaje.Final:
+                Tramo = TramoDeCircuitoDeAterrizaje.Ninguno;
+                break;
+
+            default:
+                break;
+        }
+    }
+
     public void RecibirDanio(int cantidad)
     {
         if (cantidad <= 0)
@@ -133,6 +179,7 @@ public class Unidad
         Destino = destino;
         _enEspera = false;
         _aterrizaAlLlegar = false;
+        Tramo = TramoDeCircuitoDeAterrizaje.Ninguno;
 
         Despegar();
     }
@@ -176,6 +223,12 @@ public class Unidad
         }
 
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
+
+        if (Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Vector2.Distance(Posicion, Destino) <= TipoDeUnidad.RadioDeGiro)
+        {
+            SiguienteTramoDeCircuitoDeAterrizaje();
+        }
+
         float distanciaRestante = Vector2.Distance(Posicion, Destino);
 
         if(distanciaRestante <= distanciaRecorrida && TipoDeUnidad.PuedeDetenerse)
