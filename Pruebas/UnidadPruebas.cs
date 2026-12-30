@@ -8,7 +8,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_Creado_Tiene100DeVida()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
         Assert.Equal(100, avion.Vida);
     }
@@ -16,7 +16,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_Recibe40DeDanio_Queda60DeVida()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
         avion.RecibirDanio(40);
 
@@ -26,7 +26,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_Recibe500DeDanio_QuedaMuerto()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
         avion.RecibirDanio(500);
 
@@ -37,7 +37,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_AvanzaLoIndicado()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
         float velocidad = Catalogo.F16.VelocidadCrucero;
         float distancia = 2 * Escala.KmhAMetros(velocidad);
@@ -52,7 +52,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_VuelaDerechoAlDestino()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
         avion.MoverHacia(new Vector2(1000, 0));
         
         for (int cuadro = 0; cuadro < 300; cuadro++)
@@ -66,7 +66,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_VuelaEnCirculosAlLlegar()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
         avion.MoverHacia(new Vector2(500, 0));
         
         for (int cuadro = 0; cuadro < 3600; cuadro++)
@@ -81,7 +81,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_EstacionadoArrancaQuietoEnElPiso()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
 
         Assert.Equal(0, avion.Altura);
         Assert.Equal(0, avion.VelocidadActual);
@@ -90,7 +90,7 @@ public class UnidadPruebas
     [Fact]
     public void F16_DespegaCorriendoPorLaPista()
     {
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
         avion.MoverHacia(new Vector2(1000, 0));
         avion.Avanzar(3);   // arranca el motor
 
@@ -114,7 +114,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_DespegaAlRecibirOrden()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
 
         helicoptero.MoverHacia(new Vector2(500, 0));
         helicoptero.Avanzar(3);   // arranca el motor
@@ -136,7 +136,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_SubeMasRapidoAMedidaQueGanaAltura()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
 
         helicoptero.MoverHacia(new Vector2(500, 0));
         helicoptero.Avanzar(3);   // arranca el motor
@@ -158,7 +158,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_NoSePasaDelDestino()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
 
         helicoptero.MoverHacia(new Vector2(200, 0));
         helicoptero.Avanzar(10);
@@ -169,7 +169,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_LlegaAUnDestinoCercano()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
         helicoptero.MoverHacia(new Vector2(0, 3));
 
         for (int cuadro = 0; cuadro < 300; cuadro++)
@@ -183,7 +183,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_NoVuelaMarchaAtras()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
 
         helicoptero.MoverHacia(new Vector2(-200, 0));
         helicoptero.Avanzar(0.1f);
@@ -194,7 +194,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_AterrizaAlLlegar()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
         helicoptero.Aterrizar(helicoptero.Posicion);
         helicoptero.Avanzar(1);
         helicoptero.Avanzar(3);
@@ -208,7 +208,7 @@ public class UnidadPruebas
     [Fact]
     public void Apache_OrdenNuevaCancelaElAterrizaje()
     {
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
         helicoptero.Aterrizar(helicoptero.Posicion);
         helicoptero.Avanzar(1);
         helicoptero.Avanzar(3);

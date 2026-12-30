@@ -5,15 +5,15 @@ namespace OldRealWar.Nucleo;
 
 public class Comandante
 {
-    private readonly List<Unidad> _seleccionadas = new();
+    private readonly List<Aeronave> _seleccionadas = new();
 
-    public void Seleccionar(Unidad unidad)
+    public void Seleccionar(Aeronave unidad)
     {
         _seleccionadas.Clear();
         _seleccionadas.Add(unidad);
     }
 
-    public void SumarASeleccion(Unidad unidad)
+    public void SumarASeleccion(Aeronave unidad)
     {
         if (!EstaSeleccionada(unidad))
         {
@@ -28,20 +28,20 @@ public class Comandante
 
     public void OrdenarMover(Vector2 destino)
     {
-        foreach (Unidad unidad in _seleccionadas)
+        foreach (Aeronave unidad in _seleccionadas)
         {
             unidad.MoverHacia(destino);
         }
     }
 
-    public bool EstaSeleccionada(Unidad unidad)
+    public bool EstaSeleccionada(Aeronave unidad)
     {
         return _seleccionadas.Contains(unidad);
     }
 
     public void OrdenarAterrizar(Aeropuerto aeropuerto)
     {
-        foreach (Unidad unidad in _seleccionadas)
+        foreach (Aeronave unidad in _seleccionadas)
         {
             if (unidad.TipoDeUnidad.PuedeDetenerse)
             {

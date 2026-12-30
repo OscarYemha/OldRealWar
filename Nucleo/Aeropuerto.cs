@@ -25,7 +25,7 @@ public class Aeropuerto
         _plazas.Add(new PlazaAeropuerto(posicion));
     }
 
-    public PlazaAeropuerto PedirPlaza(Unidad aeronaveOcupante)
+    public PlazaAeropuerto PedirPlaza(Aeronave aeronaveOcupante)
     {
         foreach (PlazaAeropuerto plazaAeropuerto in _plazas)
         {

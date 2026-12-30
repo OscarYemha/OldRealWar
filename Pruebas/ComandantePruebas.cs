@@ -9,8 +9,8 @@ public class ComandantePruebas
     public void OrdenarMover_SoloMueveALaSeleccionada()
     {
         var comandante = new Comandante();
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
-        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
 
         comandante.Seleccionar(avion);
         comandante.OrdenarMover(new Vector2(100, 50));
@@ -23,7 +23,7 @@ public class ComandantePruebas
     public void Deseleccionar_NadieObedece()
     {
         var comandante = new Comandante();
-        var avion = new Unidad(Catalogo.F16, Bando.Jugador, Vector2.Zero);
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
 
         comandante.Seleccionar(avion);
         comandante.Deseleccionar();
@@ -37,9 +37,9 @@ public class ComandantePruebas
     {
         var comandante = new Comandante();
 
-        var helicoptero1 = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
-        var helicoptero2 = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
-        var helicoptero3 = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero1 = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero2 = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
+        var helicoptero3 = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
         comandante.Seleccionar(helicoptero1);
         comandante.SumarASeleccion(helicoptero2);
         comandante.SumarASeleccion(helicoptero3);

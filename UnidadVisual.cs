@@ -4,8 +4,8 @@ using System;
 
 public partial class UnidadVisual : Node3D
 {
-	private Unidad _unidad;
-	public Unidad Unidad => _unidad;
+	private Aeronave _unidad;
+	public Aeronave Unidad => _unidad;
 	private Node3D _rotorPrincipalHelicopteroApache;
 	private Node3D _rotorColaHelicopteroApache;
 	private Godot.Collections.Array<Node> _helices;
@@ -39,7 +39,7 @@ public partial class UnidadVisual : Node3D
 	{
 		AddToGroup("unidades");
 
-		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z), EstadoInicial);
+		_unidad = new Aeronave(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z), EstadoInicial);
 
 		_humoRuedas = new HumoDeRuedas();
 		AddChild(_humoRuedas);

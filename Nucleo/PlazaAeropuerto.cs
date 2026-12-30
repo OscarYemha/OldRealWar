@@ -5,7 +5,7 @@ namespace OldRealWar.Nucleo;
 public class PlazaAeropuerto
 {
     public Vector2 Posicion { get; }
-    public Unidad AeronaveOcupante { get; private set; }
+    public Aeronave AeronaveOcupante { get; private set; }
     public bool EstaLibre => AeronaveOcupante == null;
 
     public PlazaAeropuerto(Vector2 posicion)
@@ -13,7 +13,7 @@ public class PlazaAeropuerto
         Posicion = posicion;
     }
 
-    public void ReservarPlaza(Unidad aeronaveOcupante)
+    public void ReservarPlaza(Aeronave aeronaveOcupante)
     {
         AeronaveOcupante = aeronaveOcupante;
     }
