@@ -12,6 +12,7 @@ public partial class UnidadVisual : Node3D
 	private float _rumboAnterior;
 	private float _inclinacion;
 	private const float NarizArribaAvion = 15f;
+	private const float VelocidadDeCabeceo = 5f;
 	private const float NarizEnFinal = 6f;
 	private const float NarizAbajoHelicoptero = 12f;
 	private float _cabeceo;
@@ -135,7 +136,14 @@ public partial class UnidadVisual : Node3D
 			cabeceoDeseado = NarizEnFinal;
 		}
 
-		_cabeceo = Mathf.Lerp(_cabeceo, cabeceoDeseado, 2f* (float)delta);
+		if (_unidad.TipoDeUnidad.PuedeDetenerse)
+		{
+			_cabeceo = Mathf.Lerp(_cabeceo, cabeceoDeseado, 2f* (float)delta);
+		}
+		else
+		{
+			_cabeceo = Mathf.MoveToward(_cabeceo, cabeceoDeseado, VelocidadDeCabeceo * (float)delta);
+		}
 		
 		RotationDegrees = new Vector3(_cabeceo, -_unidad.Rumbo - 90, -_inclinacion);
 
