@@ -18,6 +18,8 @@ public partial class UnidadVisual : Node3D
 	private AnimationPlayer _animacion;
 	private bool _trenGuardado;
 	private MeshInstance3D _marcaSeleccionado;
+	private MeshInstance3D _llamaTobera;
+	private float _largoDeLlamaDeTobera;
 
 	[Export]
 	public Modelo Modelo { get; set; } = Modelo.Apache;
@@ -51,6 +53,13 @@ public partial class UnidadVisual : Node3D
 		AddChild(_marcaSeleccionado);
 
 		_animacion = FindChild("AnimationPlayer") as AnimationPlayer;
+
+		_llamaTobera = FindChild("Llama") as MeshInstance3D;
+
+		if (_llamaTobera != null)
+		{
+			_llamaTobera.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -113,6 +122,15 @@ public partial class UnidadVisual : Node3D
 			}
 
 			_trenGuardado = deberiaRetraerTrenAterrizaje;
+		}
+
+		if (_llamaTobera != null)
+		{
+			float largoDeseado = _unidad.EstadoDeVuelo == EstadoDeVuelo.Despegando && _unidad.Potencia == 1 ? 1 : 0;
+			_largoDeLlamaDeTobera = Mathf.Lerp(_largoDeLlamaDeTobera, largoDeseado, 5f* (float)delta);
+
+			_llamaTobera.Visible = _largoDeLlamaDeTobera > 0.05f;
+			_llamaTobera.Scale = new Vector3(1, 1, MathF.Max(0.05f, _largoDeLlamaDeTobera));
 		}
 	}
 
