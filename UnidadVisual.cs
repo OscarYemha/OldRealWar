@@ -12,6 +12,7 @@ public partial class UnidadVisual : Node3D
 	private float _rumboAnterior;
 	private float _inclinacion;
 	private const float NarizArribaAvion = 15f;
+	private const float NarizEnFinal = 6f;
 	private const float NarizAbajoHelicoptero = 12f;
 	private float _cabeceo;
 	private const float AlturaDelTren = 30f;
@@ -20,6 +21,9 @@ public partial class UnidadVisual : Node3D
 	private MeshInstance3D _marcaSeleccionado;
 	private MeshInstance3D _llamaTobera;
 	private float _largoDeLlamaDeTobera;
+	private HumoDeRuedas _humoRuedas;
+	private AudioStreamPlayer3D _ruedasAvion;
+	private EstadoDeVuelo _estadoAnterior;
 
 	[Export]
 	public Modelo Modelo { get; set; } = Modelo.Apache;
@@ -35,6 +39,10 @@ public partial class UnidadVisual : Node3D
 		AddToGroup("unidades");
 
 		_unidad = new Unidad(Catalogo.Obtener(Modelo), Bando.Jugador, new System.Numerics.Vector2(Position.X, Position.Z), EstadoInicial);
+
+		_humoRuedas = new HumoDeRuedas();
+		AddChild(_humoRuedas);
+		_humoRuedas.Position = new Vector3(0, 0.5f, 1.4f);
 
 		_rotorPrincipalHelicopteroApache = (Node3D)FindChild("Rotor_principal");
 		_rotorColaHelicopteroApache = (Node3D)FindChild("Rotor_cola");
@@ -74,6 +82,12 @@ public partial class UnidadVisual : Node3D
 		_motor.MaxDistance = 2000;
 		AddChild(_motor);
 		_motor.Play();
+
+		_ruedasAvion = new AudioStreamPlayer3D();
+		_ruedasAvion.Stream = GD.Load<AudioStream>("res://Sonidos/toque-pista.ogg");
+		_ruedasAvion.UnitSize = 60;
+		_ruedasAvion.MaxDistance = 2000;
+		AddChild(_ruedasAvion);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -116,6 +130,10 @@ public partial class UnidadVisual : Node3D
 		{
 			cabeceoDeseado = NarizArribaAvion;
 		}
+		else if (_unidad.Tramo == TramoDeCircuitoDeAterrizaje.Final)
+		{
+			cabeceoDeseado = NarizEnFinal;
+		}
 
 		_cabeceo = Mathf.Lerp(_cabeceo, cabeceoDeseado, 2f* (float)delta);
 		
@@ -149,6 +167,14 @@ public partial class UnidadVisual : Node3D
 
 		_motor.VolumeDb = Mathf.LinearToDb(Mathf.Max(0.001f, _unidad.Potencia));
 		_motor.PitchScale = Mathf.Lerp(0.5f, 1f, _unidad.Potencia);
+
+		if (!_unidad.TipoDeUnidad.PuedeDetenerse && _unidad.EstadoDeVuelo == EstadoDeVuelo.Aterrizando && _estadoAnterior != EstadoDeVuelo.Aterrizando)
+		{
+			_ruedasAvion.Play();
+			_humoRuedas.Largar();
+		}
+
+		_estadoAnterior = _unidad.EstadoDeVuelo;
 	}
 
 	public void MostrarMarcaSeleccionado(bool mostrar)
