@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://curtaoiwg53sq" path="res://Modelos/F-117.glb" id="6_pfhxm"]
 [ext_resource type="PackedScene" uid="uid://d4dd10xsq2o12" path="res://Modelos/Aeropuerto.glb" id="7_2hh7m"]
 [ext_resource type="AudioStream" uid="uid://dffwsot6rgcjj" path="res://Sonidos/motor-c130.ogg" id="7_5g5eo"]
+[ext_resource type="AudioStream" uid="uid://cqdl5n6hb23hn" path="res://Sonidos/motor-su27.ogg" id="7_lwdvv"]
+[ext_resource type="PackedScene" uid="uid://dkscj1w5plstp" path="res://Modelos/Su-27.glb" id="8_qobow"]
 [ext_resource type="Script" uid="uid://d1u2m4xmh7tv1" path="res://AeropuertoVisual.cs" id="8_t8jxu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ckkb"]
@@ -72,6 +74,16 @@ SonidoDeMotor = ExtResource("5_0crsg")
 [node name="F-16" parent="F16" unique_id=1680770992 instance=ExtResource("4_otwa2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 
+[node name="Su-27" type="Node3D" parent="." unique_id=2028035965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -555, 0, 95)
+script = ExtResource("1_6ba58")
+Modelo = 4
+EstadoInicial = 0
+SonidoDeMotor = ExtResource("7_lwdvv")
+
+[node name="Su-27" parent="Su-27" unique_id=1766625874 instance=ExtResource("8_qobow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+
 [node name="C130" type="Node3D" parent="." unique_id=999800629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 15, 0)
 script = ExtResource("1_6ba58")
@@ -95,7 +107,6 @@ script = ExtResource("5_aou4a")
 
 [node name="Aeropuerto" parent="." unique_id=1411082324 instance=ExtResource("7_2hh7m")]
 script = ExtResource("8_t8jxu")
-metadata/_edit_lock_ = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1991961994]
 environment = SubResource("Environment_2hh7m")
