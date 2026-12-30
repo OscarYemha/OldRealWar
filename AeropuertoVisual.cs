@@ -23,6 +23,13 @@ public partial class AeropuertoVisual : Node3D
 			_aeropuerto.AgregarPlaza(PosicionEnElMapa(punto));
         }
 
+		foreach (Node nodo in FindChildren("Plaza_*"))
+		{
+			var punto = (Node3D)nodo;
+
+			_aeropuerto.AgregarPlaza(PosicionEnElMapa(punto), TipoDePlaza.Avion);
+		}
+
 		_radarRotatorio = (Node3D)FindChild("Radar");
 
 		AddToGroup("aeropuertos");

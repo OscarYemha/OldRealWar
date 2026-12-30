@@ -20,9 +20,9 @@ public class Aeropuerto
         Pista = pista;
     }
 
-    public void AgregarPlaza(Vector2 posicion)
+    public void AgregarPlaza(Vector2 posicion, TipoDePlaza tipo = TipoDePlaza.Helipuerto)
     {
-        _plazas.Add(new PlazaAeropuerto(posicion));
+        _plazas.Add(new PlazaAeropuerto(posicion, tipo));
     }
 
     public PlazaAeropuerto PedirPlaza(Aeronave aeronaveOcupante)
@@ -35,9 +35,13 @@ public class Aeropuerto
             }
         }
 
+        TipoDePlaza tipoBuscado = aeronaveOcupante.TipoDeUnidad.PuedeDetenerse
+            ? TipoDePlaza.Helipuerto
+            : TipoDePlaza.Avion;
+
         foreach (PlazaAeropuerto plazaAeropuerto in _plazas)
         {
-            if (plazaAeropuerto.EstaLibre)
+            if (plazaAeropuerto.EstaLibre && plazaAeropuerto.Tipo == tipoBuscado)
             {
                 plazaAeropuerto.ReservarPlaza(aeronaveOcupante);
                 return plazaAeropuerto;
