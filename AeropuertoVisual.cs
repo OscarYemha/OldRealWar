@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using OldRealWar.Nucleo;
 
@@ -13,6 +14,22 @@ public partial class AeropuertoVisual : Node3D
 		var este = (Node3D)FindChild("Pista_este");
 
 		var pista = new Pista(PosicionEnElMapa(oeste), PosicionEnElMapa(este));
+
+		var columnas = new List<float>();
+		foreach (Node nodo in FindChildren("Cruce_0_*"))
+		{
+			columnas.Add(PosicionEnElMapa((Node3D)nodo).X);
+		}
+
+		var lineas = new List<float>();
+		foreach(Node nodo in FindChildren("Cruce_*_oeste"))
+		{
+			lineas.Add(PosicionEnElMapa((Node3D)nodo).Y);
+		}
+
+		float calleDeRodaje = PosicionEnElMapa((Node3D)FindChild("Cruce_0_centro")).Y;
+
+		var calles = new CallesDeRodaje(columnas, lineas, calleDeRodaje);
 
         _aeropuerto = new Aeropuerto(PosicionEnElMapa(this), pista);
 
