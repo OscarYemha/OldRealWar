@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Numerics;
+using System.Collections.Generic;
 
 namespace OldRealWar.Nucleo;
 
@@ -9,6 +11,7 @@ public enum EstadoDeVuelo
     Despegando,
     EnVuelo,
     Aterrizando,
+    Rodando,
 }
 
 public enum TramoDeCircuitoDeAterrizaje
@@ -41,6 +44,9 @@ public class Aeronave : Unidad
     public const float FrenadoEnPista = 22f;
     public const float VelocidadDeApoyo = 1.5f;
     private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
+    public const float VelocidadDeRodaje = 60f;
+    public const float VelocidadDeRodajeEnCurva = 25f;
+    private readonly Queue<Vector2> _ruta = new();
 
     public Aeronave(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo) : base(tipoDeUnidad, bando, posicion)
     {
@@ -48,6 +54,58 @@ public class Aeronave : Unidad
         VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
         Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : AlturaDeVuelo;
         Potencia = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : 1;
+    }
+
+    public void Rodar(IEnumerable<Vector2> ruta)
+    {
+        _ruta.Clear();
+
+        foreach (Vector2 punto in ruta)
+        {
+            _ruta.Enqueue(punto);
+        }
+
+        EstadoDeVuelo = EstadoDeVuelo.Rodando;
+    }
+
+    private void AvanzarRodando(float segundos)
+    {
+        if (_ruta.Count == 0)
+        {
+            VelocidadActual = 0;
+            EstadoDeVuelo = EstadoDeVuelo.Estacionada;
+
+            return;
+        }
+
+        Vector2 punto = _ruta.Peek();
+        bool esElUltimo = _ruta.Count == 1;
+        float distancia = Vector2.Distance(Posicion, punto);
+        float distanciaDeLlegada = esElUltimo ? 0.3f : Math.Max(2f, RadioDeGiroActual);
+
+        if (distancia <= distanciaDeLlegada)
+        {
+            _ruta.Dequeue();
+
+            return;
+        }
+
+        Vector2 direccion = Vector2.Normalize(punto - Posicion);
+        float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
+        float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
+        Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
+
+        bool vaDerecho = Vector2.Dot(Frente, direccion) > 0.98f;
+        float velocidadDeseada = vaDerecho ? VelocidadDeRodaje : VelocidadDeRodajeEnCurva;
+
+        if (esElUltimo)
+        {
+            velocidadDeseada = Math.Min(velocidadDeseada, Math.Max(3f, distancia * 4));
+        }
+
+        VelocidadActual += Math.Clamp(velocidadDeseada - VelocidadActual, -40 * segundos, 10 * segundos);
+
+        Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
     }
 
     public void Despegar()
@@ -212,6 +270,12 @@ public class Aeronave : Unidad
                 FrenarEnPista(segundos);
             }
 
+            return;
+        }
+
+        if (EstadoDeVuelo == EstadoDeVuelo.Rodando)
+        {
+            AvanzarRodando(segundos);
             return;
         }
 

@@ -112,6 +112,24 @@ public class UnidadPruebas
     }
 
     [Fact]
+    public void Avion_RuedaPorLaPistaYEstaciona()
+    {
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+        avion.Rodar([new Vector2(100, 0), new Vector2(100, 50)]);
+
+        Assert.Equal(EstadoDeVuelo.Rodando, avion.EstadoDeVuelo);
+
+        for (int i = 0; i < 3600; i++)
+        {
+            avion.Avanzar(1 / 60f);
+        }
+
+        Assert.Equal(EstadoDeVuelo.Estacionada, avion.EstadoDeVuelo);
+        Assert.Equal(0, avion.VelocidadActual);
+        Assert.True(Vector2.Distance(avion.Posicion, new Vector2(100, 50)) < 1);
+    }
+
+    [Fact]
     public void Apache_DespegaAlRecibirOrden()
     {
         var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
