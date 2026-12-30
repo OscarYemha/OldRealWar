@@ -10,7 +10,7 @@ public class Aeropuerto
     public Vector2 Posicion { get; }
 
     public const float MedioAncho = 600f;
-    public const float LimiteFondo = -260f;
+    public const float LimiteFondo = -310f;
     public const float LimiteFrente = 120f;
 
     public Aeropuerto(Vector2 posicion)

@@ -1,0 +1,22 @@
+using System.Numerics;
+
+namespace OldRealWar.Nucleo;
+
+public class Pista
+{
+    public const float DistanciaDeFinal = 700f;
+    public const float SeparacionDePistaEnInicial = 600f;
+    public Vector2 Inicio { get; }
+    public Vector2 Fin { get; }
+    public Vector2 Direccion => Vector2.Normalize(Fin - Inicio);
+    public Vector2 Costado => new Vector2(Direccion.Y, -Direccion.X);
+    public Vector2 EntradaAInicial => Fin + Costado * SeparacionDePistaEnInicial;
+    public Vector2 VirajeAFinal => Inicio - Direccion * DistanciaDeFinal;
+    public Vector2 VirajeABasica => VirajeAFinal + Costado * SeparacionDePistaEnInicial;
+
+    public Pista(Vector2 inicio, Vector2 fin)
+    {
+        Inicio = inicio;
+        Fin = fin;
+    }
+}
