@@ -100,10 +100,13 @@ public class UnidadPruebas
         Assert.Equal(EstadoDeVuelo.Despegando, avion.EstadoDeVuelo);
 
         avion.Avanzar(5);
-        Assert.Equal(50, avion.Altura);
+        Assert.True(avion.Altura > 0);
         Assert.True(avion.VelocidadActual > 240);
 
-        avion.Avanzar(1);
+        for (int i = 0; i < 10; i++)
+        {
+            avion.Avanzar(1);
+        }
         Assert.Equal(60, avion.Altura);
         Assert.Equal(EstadoDeVuelo.EnVuelo, avion.EstadoDeVuelo);
     }
@@ -117,13 +120,39 @@ public class UnidadPruebas
         helicoptero.Avanzar(3);   // arranca el motor
         helicoptero.Avanzar(1);
 
-        Assert.Equal(10, helicoptero.Altura);
+        Assert.Equal(1.5f, helicoptero.Altura);
         Assert.Equal(new Vector2(0, 0), helicoptero.Posicion);
         Assert.Equal(EstadoDeVuelo.Despegando, helicoptero.EstadoDeVuelo);
 
-        helicoptero.Avanzar(3);
+        for (int i = 0; i < 15; i++)
+        {
+            helicoptero.Avanzar(1);
+        }
         Assert.True(helicoptero.Posicion.X > 0);
-        Assert.Equal(40, helicoptero.Altura);
+        Assert.Equal(60, helicoptero.Altura);
+        Assert.Equal(EstadoDeVuelo.EnVuelo, helicoptero.EstadoDeVuelo);
+    }
+
+    [Fact]
+    public void Apache_SubeMasRapidoAMedidaQueGanaAltura()
+    {
+        var helicoptero = new Unidad(Catalogo.Apache, Bando.Jugador, Vector2.Zero, EstadoDeVuelo.Estacionada);
+
+        helicoptero.MoverHacia(new Vector2(500, 0));
+        helicoptero.Avanzar(3);   // arranca el motor
+        helicoptero.Avanzar(1);
+        float primeraSubida = helicoptero.Altura;
+
+        for (int i = 0; i < 4; i++)
+        {
+            helicoptero.Avanzar(1);
+        }
+
+        float alturaAntes = helicoptero.Altura;
+        helicoptero.Avanzar(1);
+        float otraSubida = helicoptero.Altura - alturaAntes;
+
+        Assert.True(otraSubida > primeraSubida);
     }
 
     [Fact]

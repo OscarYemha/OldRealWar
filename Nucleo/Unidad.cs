@@ -56,6 +56,7 @@ public class Unidad
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
     public const float FrenadoEnPista = 22f;
     public const float VelocidadDeApoyo = 1.5f;
+    private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
 
     private Vector2 Frente
     {
@@ -109,7 +110,7 @@ public class Unidad
 
     private void Ascender(float segundos)
     {
-        Altura = Math.Min(AlturaDeVuelo, Altura + segundos * VelocidadDeAscenso);
+        Altura = Math.Min(AlturaDeVuelo, Altura + segundos * VelocidadVertical);
 
         if (Altura == AlturaDeVuelo)
         {
@@ -119,9 +120,7 @@ public class Unidad
 
     private void Descender(float segundos)
     {
-        float velocidadDeDescenso = Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
-
-        Altura = Math.Max(0, Altura - segundos * velocidadDeDescenso);
+        Altura = Math.Max(0, Altura - segundos * VelocidadVertical);
 
         if (Altura == 0)
         {
