@@ -55,6 +55,7 @@ public class Unidad
     private float RadioDeGiroActual => Escala.KmhAMetros(VelocidadActual) / (Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro) * MathF.PI / 180);
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
     public const float FrenadoEnPista = 22f;
+    public const float VelocidadDeApoyo = 1.5f;
 
     private Vector2 Frente
     {
@@ -118,7 +119,9 @@ public class Unidad
 
     private void Descender(float segundos)
     {
-        Altura = Math.Max(0, Altura - segundos * VelocidadDeAscenso);
+        float velocidadDeDescenso = Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
+
+        Altura = Math.Max(0, Altura - segundos * velocidadDeDescenso);
 
         if (Altura == 0)
         {
