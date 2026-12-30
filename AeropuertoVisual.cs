@@ -5,24 +5,41 @@ public partial class AeropuertoVisual : Node3D
 {
     private Aeropuerto _aeropuerto;
     public Aeropuerto Aeropuerto => _aeropuerto;
+	private Node3D _radarRotatorio;
 
     public override void _Ready()
     {
 		var oeste = (Node3D)FindChild("Pista_oeste");
 		var este = (Node3D)FindChild("Pista_este");
 
-		var pista = new Pista(
-			new System.Numerics.Vector2(oeste.GlobalPosition.X, oeste.GlobalPosition.Z), new System.Numerics.Vector2(este.GlobalPosition.X, este.GlobalPosition.Z));
+		var pista = new Pista(PosicionEnElMapa(oeste), PosicionEnElMapa(este));
 
-        _aeropuerto = new Aeropuerto(new System.Numerics.Vector2(GlobalPosition.X, GlobalPosition.Z), pista);
+        _aeropuerto = new Aeropuerto(PosicionEnElMapa(this), pista);
 
         foreach (Node nodo in FindChildren("Helipuerto_*"))
         {
             var punto = (Node3D)nodo;
 
-			_aeropuerto.AgregarPlaza(new System.Numerics.Vector2(punto.GlobalPosition.X, punto.GlobalPosition.Z));
+			_aeropuerto.AgregarPlaza(PosicionEnElMapa(punto));
         }
+
+		_radarRotatorio = (Node3D)FindChild("Radar");
 
 		AddToGroup("aeropuertos");
     }
+
+	public override void _Process(double delta)
+	{
+		float giroDeRadar = 1.2f * (float)delta;
+
+		if (_radarRotatorio != null)
+		{
+			_radarRotatorio.RotateY(giroDeRadar);
+		}
+	}
+
+	private static System.Numerics.Vector2 PosicionEnElMapa(Node3D nodo)
+	{
+		return new System.Numerics.Vector2(nodo.GlobalPosition.X, nodo.GlobalPosition.Z);
+	}
 }
