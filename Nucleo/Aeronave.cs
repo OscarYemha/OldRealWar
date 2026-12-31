@@ -19,7 +19,8 @@ public enum TramoDeCircuitoDeAterrizaje
     HaciaInicial,
     Inicial,
     Basica,
-    Final
+    Final,
+    Incorporacion,
 }
 
 public class Aeronave : Unidad
@@ -30,7 +31,7 @@ public class Aeronave : Unidad
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeCircuitoDeAterrizaje = 60f;
     public const float VelocidadDeAscenso = 10f;
-    public const float FrenadoEnVueloParaEntrarACircuitoAterrizaje = 40f;
+    public const float FrenadoEnVueloParaEntrarACircuitoAterrizaje = 80f;
     private const float AlturaDeSalidaHelicoptero = 20f;
     private bool _enEspera;
     private bool _aterrizaAlLlegar;
@@ -38,8 +39,21 @@ public class Aeronave : Unidad
     public float Potencia { get; private set; }
     public TramoDeCircuitoDeAterrizaje Tramo { get; private set; }
     private Pista _pista;
+    private Vector2 _inicioDeTramo;
     private Aeropuerto _aeropuerto;
-    private float RadioDeGiroActual => Escala.KmhAMetros(VelocidadActual) / (Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro) * MathF.PI / 180);
+    private const float DistanciaDeVistaEnCircuito = 100f;
+    private bool SigueLinea => Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Tramo != TramoDeCircuitoDeAterrizaje.HaciaInicial;
+    private bool PuedeEntrarAlCircuitoDeAterrizaje => Tramo != TramoDeCircuitoDeAterrizaje.HaciaInicial || VelocidadActual <= TipoDeUnidad.VelocidadMinima * 1.7f;
+    private float VelocidadParaLlegarFrenado
+    {
+        get
+        {
+            float velocidadDeEntrada = TipoDeUnidad.VelocidadMinima * 1.6f;
+            float distancia = Math.Max(0, Vector2.Distance(Posicion, Destino) - Pista.RadioDeViraje);
+
+            return MathF.Sqrt(velocidadDeEntrada * velocidadDeEntrada + 2 * FrenadoEnVueloParaEntrarACircuitoAterrizaje * distancia / Escala.KmhAMetros(1));
+        }
+    }
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
     public const float VelocidadDeApoyo = 1.5f;
     private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
@@ -211,7 +225,7 @@ public class Aeronave : Unidad
 
     private void AjustarAltura(float segundos)
     {
-        float alturaDeseada = Tramo == TramoDeCircuitoDeAterrizaje.Ninguno ? TipoDeUnidad.AlturaDeVuelo : AlturaDeCircuitoDeAterrizaje;
+        float alturaDeseada = Tramo == TramoDeCircuitoDeAterrizaje.Inicial ? AlturaDeCircuitoDeAterrizaje : TipoDeUnidad.AlturaDeVuelo;
 
         float cambioMaximo = segundos * VelocidadDeAscenso;
         Altura += Math.Clamp(alturaDeseada - Altura, -cambioMaximo, cambioMaximo);
@@ -244,7 +258,7 @@ public class Aeronave : Unidad
 
     public void EntrarAlCircuitoDeAterrizaje(Aeropuerto aeropuerto)
     {
-        MoverHacia(aeropuerto.Pista.EntradaAInicial);
+        MoverHacia(aeropuerto.Pista.PuntoDeEncuentro(Posicion));
         _aeropuerto = aeropuerto;
         _pista = aeropuerto.Pista;
         Tramo = TramoDeCircuitoDeAterrizaje.HaciaInicial;
@@ -252,9 +266,16 @@ public class Aeronave : Unidad
 
     private void SiguienteTramoDeCircuitoDeAterrizaje()
     {
+        _inicioDeTramo = Destino;
+
         switch (Tramo)
         {
             case TramoDeCircuitoDeAterrizaje.HaciaInicial:
+                Tramo = TramoDeCircuitoDeAterrizaje.Incorporacion;
+                Destino = _pista.VirajeAInicial;
+                break;
+
+            case TramoDeCircuitoDeAterrizaje.Incorporacion:
                 Tramo = TramoDeCircuitoDeAterrizaje.Inicial;
                 Destino = _pista.VirajeABasica;
                 break;
@@ -347,7 +368,7 @@ public class Aeronave : Unidad
 
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
 
-        if (Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Vector2.Distance(Posicion, Destino) <= RadioDeGiroActual && Tramo != TramoDeCircuitoDeAterrizaje.Final)
+        if (Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Tramo != TramoDeCircuitoDeAterrizaje.Final && PuedeEntrarAlCircuitoDeAterrizaje && Vector2.Distance(Posicion, Destino) <= Pista.RadioDeViraje)
         {
             SiguienteTramoDeCircuitoDeAterrizaje();
         }
@@ -367,7 +388,8 @@ public class Aeronave : Unidad
             return;
         }
 
-        Vector2 direccion = distanciaRestante > 0 ? Vector2.Normalize(Destino - Posicion) : Vector2.UnitX;
+        Vector2 objetivo = SigueLinea ? Lineas.PuntoAdelante(_inicioDeTramo, Destino, Posicion, DistanciaDeVistaEnCircuito) : Destino;
+        Vector2 direccion = distanciaRestante > 0 ? Vector2.Normalize(objetivo - Posicion) : Vector2.UnitX;
 
         float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
 
@@ -381,7 +403,14 @@ public class Aeronave : Unidad
             rumboDeseado += Math.Min(150, 90 * proporcion * proporcion);
         }
 
-        float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
+        float velocidadDeGiro = Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
+
+        if (SigueLinea)
+        {
+            velocidadDeGiro = Math.Min(velocidadDeGiro, Escala.KmhAMetros(VelocidadActual) / Pista.RadioDeViraje * 180 / MathF.PI);
+        }
+
+        float giroMaximo = segundos * velocidadDeGiro;
         Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
 
         float alineacion = Math.Max(0, Vector2.Dot(Frente, direccion));
@@ -413,6 +442,8 @@ public class Aeronave : Unidad
         TramoDeCircuitoDeAterrizaje.Inicial => TipoDeUnidad.VelocidadMinima * 1.6f,
         TramoDeCircuitoDeAterrizaje.Basica => TipoDeUnidad.VelocidadMinima * 1.4f,
         TramoDeCircuitoDeAterrizaje.Final => TipoDeUnidad.VelocidadMinima * 1.3f,
+        TramoDeCircuitoDeAterrizaje.Incorporacion => TipoDeUnidad.VelocidadMinima * 1.6f,
+        TramoDeCircuitoDeAterrizaje.HaciaInicial => Math.Min(TipoDeUnidad.VelocidadCrucero, VelocidadParaLlegarFrenado),
         _ => TipoDeUnidad.VelocidadCrucero
     };
 

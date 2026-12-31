@@ -14,14 +14,17 @@ public class UnidadPruebas
 
         var pista = new Pista(new Vector2(-555, 95), new Vector2(555, 95));
         var aeropuerto = new Aeropuerto(Vector2.Zero, pista);
-        
+
         avion.EntrarAlCircuitoDeAterrizaje(aeropuerto);
 
-        for (int i = 0; i < 10; i++)
+        avion.Avanzar(1);
+
+        for (int i = 0; i < 2000 && avion.Tramo != TramoDeCircuitoDeAterrizaje.Basica; i++)
         {
-            avion.Avanzar(1);
+            avion.Avanzar(0.1f);
         }
 
+        Assert.Equal(TramoDeCircuitoDeAterrizaje.Basica, avion.Tramo);
         Assert.Equal(Aeronave.AlturaDeCircuitoDeAterrizaje, avion.Altura);
     }
 

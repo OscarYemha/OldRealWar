@@ -14,7 +14,10 @@ public class Pista
     public Vector2 EntradaAInicial => Fin + Costado * SeparacionDePistaEnInicial;
     public Vector2 VirajeAFinal => Inicio - Direccion * DistanciaDeFinal;
     public Vector2 VirajeABasica => VirajeAFinal + Costado * SeparacionDePistaEnInicial;
+    public Vector2 VirajeAInicial => EntradaAInicial + RadioDeViraje * Direccion;
     public Vector2 PuntoDeToque => Inicio + Direccion * DistanciaDeToque;
+    public const float RadioDeViraje = 200f;
+    public const float LargoDeIncorporacion = 1100f;
 
     public Pista(Vector2 inicio, Vector2 fin)
     {
@@ -24,8 +27,13 @@ public class Pista
 
     public Vector2 PuntoDelEje(Vector2 posicion, float adelante)
     {
-        float recorrido = Vector2.Dot(posicion - Inicio, Direccion);
+        return Lineas.PuntoAdelante(Inicio, Fin, posicion, adelante);
+    }
 
-        return Inicio + Direccion * (recorrido + adelante);
+    public Vector2 PuntoDeEncuentro(Vector2 posicion)
+    {
+        float lado = Vector2.Dot(posicion - VirajeAInicial, Costado) >= 0 ? 1 : -1;
+
+        return VirajeAInicial + Costado * lado * LargoDeIncorporacion;
     }
 }
