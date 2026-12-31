@@ -65,6 +65,8 @@ public partial class AeropuertoVisual : Node3D
 
 		_radarRotatorio = (Node3D)FindChild("Radar");
 
+		Callable.From(RecibirEstacionadas).CallDeferred();
+
 		AddToGroup("aeropuertos");
     }
 
@@ -81,5 +83,16 @@ public partial class AeropuertoVisual : Node3D
 	private static System.Numerics.Vector2 PosicionEnElMapa(Node3D nodo)
 	{
 		return new System.Numerics.Vector2(nodo.GlobalPosition.X, nodo.GlobalPosition.Z);
+	}
+
+	private void RecibirEstacionadas()
+	{
+		foreach (Node nodo in GetTree().GetNodesInGroup("unidades"))
+		{
+			if (nodo is UnidadVisual visual && visual.Unidad.EstadoDeVuelo == EstadoDeVuelo.Estacionada)
+			{
+				_aeropuerto.Recibir(visual.Unidad);
+			}
+		}
 	}
 }

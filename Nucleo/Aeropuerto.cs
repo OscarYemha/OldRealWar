@@ -29,6 +29,15 @@ public class Aeropuerto
         _plazas.Add(new PlazaAeropuerto(posicion, tipo));
     }
 
+    public void Recibir(Aeronave aeronave)
+    {
+        PlazaAeropuerto plazaAeropuerto = PedirPlaza(aeronave);
+        if (plazaAeropuerto != null)
+        {
+            aeronave.EstacionarEn(this, plazaAeropuerto.Posicion);           
+        }
+    }
+
     public void AgregarSalida(Vector2 enPista, Vector2 enRodaje, bool esDiagonal = false)
     {
         _salidas.Add(new SalidaDePista(enPista, enRodaje, esDiagonal));

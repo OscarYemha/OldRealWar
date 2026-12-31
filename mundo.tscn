@@ -72,6 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -555, 15, 95)
 script = ExtResource("1_6ba58")
 Modelo = 0
+EstadoInicial = 0
 SonidoDeMotor = ExtResource("5_0crsg")
 
 [node name="F-16" parent="F16" unique_id=1680770992 instance=ExtResource("4_otwa2")]
@@ -81,6 +82,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -355, 15, 95)
 script = ExtResource("1_6ba58")
 Modelo = 4
+EstadoInicial = 0
 SonidoDeMotor = ExtResource("7_lwdvv")
 
 [node name="Su-27" parent="Su-27" unique_id=1766625874 instance=ExtResource("8_qobow")]
@@ -101,6 +103,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 15, 0)
 script = ExtResource("1_6ba58")
 Modelo = 3
+EstadoInicial = 0
 SonidoDeMotor = ExtResource("7_5g5eo")
 
 [node name="C-130" parent="C130" unique_id=1527198623 instance=ExtResource("5_5ckkb")]
@@ -110,6 +113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.34, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 15, 0)
 script = ExtResource("1_6ba58")
 Modelo = 1
+EstadoInicial = 0
 SonidoDeMotor = ExtResource("5_0crsg")
 Paracaidas = ExtResource("14_8wx08")
 EngancheDelParacaidas = Vector3(0, 2.4, 4)

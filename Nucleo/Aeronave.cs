@@ -26,6 +26,7 @@ public enum TramoDeCircuitoDeAterrizaje
 public class Aeronave : Unidad
 {
     public const float DistanciaDeFrenado = 25f;
+    private const float RumboEnPlaza = 90f;
     public float Altura { get; private set; }
     public EstadoDeVuelo EstadoDeVuelo { get; private set; }
     public const float RadioDeLlegada = 10f;
@@ -72,6 +73,14 @@ public class Aeronave : Unidad
         VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
         Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : TipoDeUnidad.AlturaDeVuelo;
         Potencia = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : 1;
+    }
+
+    public void EstacionarEn(Aeropuerto aeropuerto, Vector2 plaza)
+    {
+        _aeropuerto = aeropuerto;
+        _pista = aeropuerto.Pista;
+        Posicion = plaza;
+        Rumbo = RumboEnPlaza;
     }
 
     public void Rodar(IEnumerable<Vector2> ruta)
