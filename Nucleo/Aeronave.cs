@@ -47,6 +47,7 @@ public class Aeronave : Unidad
     public const float VelocidadDeRodaje = 75f;
     public const float VelocidadDeRodajeEnCurva = 30f;
     public const float GiroEnTierra = 20f;
+    private const float DistanciaDeVista = 18f;
     private readonly Queue<Vector2> _ruta = new();
 
     public Aeronave(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo) : base(tipoDeUnidad, bando, posicion)
@@ -74,7 +75,29 @@ public class Aeronave : Unidad
         return Vector2.Distance(Posicion, punto) <= 3f || Vector2.Dot(Frente, punto - Posicion) < 0;
     }
 
+    private Vector2 PuntoAdelante()
+    {
+        Vector2 ultimo = Posicion;
 
+        foreach (Vector2 punto in _ruta)
+        {
+            if (Vector2.Distance(Posicion, punto) > DistanciaDeVista)
+            {
+                return punto;
+            }
+
+            ultimo = punto;
+        }
+
+        return ultimo;
+    }
+
+    private float DesvioHacia(Vector2 punto)
+    {
+        Vector2 direccion = Vector2.Normalize(punto - Posicion);
+
+        return MathF.Acos(Math.Clamp(Vector2.Dot(Frente, direccion), -1, 1) * 180 / MathF.PI);
+    }
 
     private void AvanzarRodando(float segundos)
     {
@@ -104,14 +127,15 @@ public class Aeronave : Unidad
 
         Vector2 direccion = Vector2.Normalize(punto - Posicion);
         float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
-        
-        float desvio = MathF.Acos(Math.Clamp(Vector2.Dot(Frente, direccion), -1, 1)) * 180 / MathF.PI;
+
+        float desvio = DesvioHacia(punto);
         float giroDisponible = Math.Min(GiroEnTierra, Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro));
         float giroMaximo = segundos * Math.Min(giroDisponible, desvio * 2);
         Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
 
-        bool enCurva = distancia < 10;
-        float velocidadDeseada = enCurva ? VelocidadDeRodajeEnCurva : VelocidadDeRodaje;
+        float desvioAdelante = DesvioHacia(PuntoAdelante());
+        float cerrada = Math.Clamp((desvioAdelante - 12) / 12, 0, 1);
+        float velocidadDeseada = float.Lerp(VelocidadDeRodaje, VelocidadDeRodajeEnCurva, cerrada);
 
         if (esElUltimo)
         {

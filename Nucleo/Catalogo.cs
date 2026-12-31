@@ -9,6 +9,7 @@ public enum Modelo
     Apache,
     C130,
     Su27,
+    SR71,
 }
 
 public static class Catalogo
@@ -27,7 +28,9 @@ public static class Catalogo
 
     public static readonly TipoDeUnidad C130 = new TipoDeUnidad(Nombre: "C-130", Categoria: Categoria.TransporteAereo, Blindaje: 0.15f, Envergadura: 40.4f, VelocidadMinima: 200, VelocidadCrucero: 541, VelocidadMaxima: 589, Aceleracion: 2, VelocidadDeGiro: 8, InclinacionMaxima: 30, DistanciaDeDeteccion: 100, EcoRadar: 2, Armamentos: []);
 
-     public static readonly TipoDeUnidad Su27 = new TipoDeUnidad(Nombre: "Su-27", Categoria: Categoria.Caza, Blindaje: 0.12f, Envergadura: 14.7f, VelocidadMinima: 230, VelocidadCrucero: 900, VelocidadMaxima: 2500, Aceleracion: 7, VelocidadDeGiro: 20, InclinacionMaxima: 80, DistanciaDeDeteccion: 350, EcoRadar: 1.5f, Armamentos: [new Armamento(Canion, 150), new Armamento(MisilAireAire, 10)]);
+    public static readonly TipoDeUnidad Su27 = new TipoDeUnidad(Nombre: "Su-27", Categoria: Categoria.Caza, Blindaje: 0.12f, Envergadura: 14.7f, VelocidadMinima: 230, VelocidadCrucero: 900, VelocidadMaxima: 2500, Aceleracion: 7, VelocidadDeGiro: 20, InclinacionMaxima: 80, DistanciaDeDeteccion: 350, EcoRadar: 1.5f, Armamentos: [new Armamento(Canion, 150), new Armamento(MisilAireAire, 10)]);
+
+    public static readonly TipoDeUnidad SR71 = new TipoDeUnidad(Nombre: "SR-71", Categoria: Categoria.Reconocimiento, Blindaje: 0.05f, Envergadura: 16.9f, VelocidadMinima: 270, VelocidadCrucero: 1500, VelocidadMaxima: 3500, Aceleracion: 2.5f, VelocidadDeGiro: 10, InclinacionMaxima: 45, DistanciaDeDeteccion: 600, EcoRadar: 0.5f, Armamentos: []);
 
     // ---------- Helicópteros ----------
     public static readonly TipoDeUnidad Apache = new TipoDeUnidad(Nombre: "Apache", Categoria: Categoria.Helicoptero, Blindaje: 0.3f, Envergadura: 14.6f, VelocidadMinima: 0, VelocidadCrucero: 265, VelocidadMaxima: 293, Aceleracion: 6, VelocidadDeGiro: 60, InclinacionMaxima: 45, DistanciaDeDeteccion: 200, EcoRadar: 0.8f, Armamentos: [new Armamento(Canion, 1200), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
@@ -39,6 +42,7 @@ public static class Catalogo
         Modelo.Apache => Apache,
         Modelo.C130 => C130,
         Modelo.Su27 => Su27,
+        Modelo.SR71 => SR71,
         _ => throw new ArgumentOutOfRangeException(nameof(modelo))
     };
 };

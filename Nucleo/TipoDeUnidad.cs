@@ -8,7 +8,8 @@ public enum Categoria
     Caza,
     Bombardero,
     Helicoptero,
-    TransporteAereo
+    TransporteAereo,
+    Reconocimiento,
 };
 
 // Velocidades estan en Km/h y Blindaje va de 0 a 1.

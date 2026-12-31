@@ -55,6 +55,14 @@ public partial class AeropuertoVisual : Node3D
 			_aeropuerto.AgregarSalida(PosicionEnElMapa(entrada), PosicionEnElMapa(rodaje));
 		}
 
+		for (int i = 1; i <= 2; i++)
+		{
+			var enPista = (Node3D)FindChild($"Salida_rapida_{i}");
+			var enRodaje = (Node3D)FindChild($"Salida_rapida_{i}_fin");
+
+			_aeropuerto.AgregarSalida(PosicionEnElMapa(enPista), PosicionEnElMapa(enRodaje), true);
+		}
+
 		_radarRotatorio = (Node3D)FindChild("Radar");
 
 		AddToGroup("aeropuertos");

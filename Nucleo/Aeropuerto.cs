@@ -15,6 +15,7 @@ public class Aeropuerto
     public const float LimiteFondo = -310f;
     public const float LimiteFrente = 120f;
     public const float DistanciaParaDoblarEnCalle = 30f;
+    public const float DistanciaDeViraje = 40f;
 
     public Aeropuerto(Vector2 posicion, Pista pista = null, CallesDeRodaje calles = null)
     {
@@ -28,9 +29,9 @@ public class Aeropuerto
         _plazas.Add(new PlazaAeropuerto(posicion, tipo));
     }
 
-    public void AgregarSalida(Vector2 enPista, Vector2 enRodaje)
+    public void AgregarSalida(Vector2 enPista, Vector2 enRodaje, bool esDiagonal = false)
     {
-        _salidas.Add(new SalidaDePista(enPista, enRodaje));
+        _salidas.Add(new SalidaDePista(enPista, enRodaje, esDiagonal));
     }
 
     private SalidaDePista ProximaSalida(Vector2 posicion)
@@ -65,11 +66,28 @@ public class Aeropuerto
 
         if (plaza == null)
         {
-            return null;    
+            return null;
         }
 
-        List<Vector2> ruta = [salida.EnPista, salida.EnRodaje];
-        ruta.AddRange(Calles.RutaHasta(salida.EnRodaje, plaza.Posicion));
+        List<Vector2> hastaLaPlaza = Calles.RutaHasta(salida.EnRodaje, plaza.Posicion);
+        bool doblaHaciaAtras = hastaLaPlaza[0].X < salida.EnRodaje.X;
+
+        List<Vector2> ruta = [salida.EnPista];
+
+        if (salida.EsDiagonal && doblaHaciaAtras)
+        {
+            Vector2 haciaLaPista = Vector2.Normalize(salida.EnPista - salida.EnRodaje);
+            Vector2 viraje = salida.EnRodaje + haciaLaPista * DistanciaDeViraje;
+
+            ruta.Add(viraje);
+            ruta.Add(new Vector2(viraje.X, salida.EnRodaje.Y));
+        }
+        else
+        {
+            ruta.Add(salida.EnRodaje);
+        }
+
+        ruta.AddRange(hastaLaPlaza);
 
         return ruta;
     }
@@ -108,4 +126,5 @@ public class Aeropuerto
             && distancia.Y >= LimiteFondo
             && distancia.Y <= LimiteFrente;
     }
+
 }
