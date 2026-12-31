@@ -65,10 +65,9 @@ SonidoDeMotor = ExtResource("3_57gmc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="F16" type="Node3D" parent="." unique_id=235029976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -555, 0, 95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -555, 15, 95)
 script = ExtResource("1_6ba58")
 Modelo = 0
-EstadoInicial = 0
 SonidoDeMotor = ExtResource("5_0crsg")
 
 [node name="F-16" parent="F16" unique_id=1680770992 instance=ExtResource("4_otwa2")]

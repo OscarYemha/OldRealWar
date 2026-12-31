@@ -63,7 +63,7 @@ public class Comandante
             }
             else
             {
-                aeronave.EntrarAlCircuitoDeAterrizaje(aeropuerto.Pista);
+                aeronave.EntrarAlCircuitoDeAterrizaje(aeropuerto);
             }
         }
     }

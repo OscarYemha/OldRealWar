@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Numerics;
 using System.Collections.Generic;
 
@@ -39,13 +38,15 @@ public class Aeronave : Unidad
     public float Potencia { get; private set; }
     public TramoDeCircuitoDeAterrizaje Tramo { get; private set; }
     private Pista _pista;
+    private Aeropuerto _aeropuerto;
     private float RadioDeGiroActual => Escala.KmhAMetros(VelocidadActual) / (Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro) * MathF.PI / 180);
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
     public const float FrenadoEnPista = 22f;
     public const float VelocidadDeApoyo = 1.5f;
     private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
-    public const float VelocidadDeRodaje = 60f;
-    public const float VelocidadDeRodajeEnCurva = 25f;
+    public const float VelocidadDeRodaje = 75f;
+    public const float VelocidadDeRodajeEnCurva = 30f;
+    public const float GiroEnTierra = 20f;
     private readonly Queue<Vector2> _ruta = new();
 
     public Aeronave(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo) : base(tipoDeUnidad, bando, posicion)
@@ -60,13 +61,20 @@ public class Aeronave : Unidad
     {
         _ruta.Clear();
 
-        foreach (Vector2 punto in ruta)
+        foreach (Vector2 punto in Curvas.Redondear(Posicion, ruta, 20))
         {
             _ruta.Enqueue(punto);
         }
 
         EstadoDeVuelo = EstadoDeVuelo.Rodando;
     }
+
+    private bool YaPaso(Vector2 punto)
+    {
+        return Vector2.Distance(Posicion, punto) <= 3f || Vector2.Dot(Frente, punto - Posicion) < 0;
+    }
+
+
 
     private void AvanzarRodando(float segundos)
     {
@@ -78,12 +86,16 @@ public class Aeronave : Unidad
             return;
         }
 
+        while (_ruta.Count > 1 && YaPaso(_ruta.Peek()))
+        {
+            _ruta.Dequeue();
+        }
+
         Vector2 punto = _ruta.Peek();
         bool esElUltimo = _ruta.Count == 1;
         float distancia = Vector2.Distance(Posicion, punto);
-        float distanciaDeLlegada = esElUltimo ? 0.3f : Math.Max(2f, RadioDeGiroActual);
 
-        if (distancia <= distanciaDeLlegada)
+        if (esElUltimo && distancia <= 0.3f)
         {
             _ruta.Dequeue();
 
@@ -92,18 +104,21 @@ public class Aeronave : Unidad
 
         Vector2 direccion = Vector2.Normalize(punto - Posicion);
         float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
-        float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
+        
+        float desvio = MathF.Acos(Math.Clamp(Vector2.Dot(Frente, direccion), -1, 1)) * 180 / MathF.PI;
+        float giroDisponible = Math.Min(GiroEnTierra, Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro));
+        float giroMaximo = segundos * Math.Min(giroDisponible, desvio * 2);
         Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
 
-        bool vaDerecho = Vector2.Dot(Frente, direccion) > 0.98f;
-        float velocidadDeseada = vaDerecho ? VelocidadDeRodaje : VelocidadDeRodajeEnCurva;
+        bool enCurva = distancia < 10;
+        float velocidadDeseada = enCurva ? VelocidadDeRodajeEnCurva : VelocidadDeRodaje;
 
         if (esElUltimo)
         {
             velocidadDeseada = Math.Min(velocidadDeseada, Math.Max(3f, distancia * 4));
         }
 
-        VelocidadActual += Math.Clamp(velocidadDeseada - VelocidadActual, -40 * segundos, 10 * segundos);
+        VelocidadActual += Math.Clamp(velocidadDeseada - VelocidadActual, -40 * segundos, 20 * segundos);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
     }
@@ -182,22 +197,23 @@ public class Aeronave : Unidad
         EstadoDeVuelo = EstadoDeVuelo.Aterrizando;
     }
 
-    public void EntrarAlCircuitoDeAterrizaje(Pista pista)
+    public void EntrarAlCircuitoDeAterrizaje(Aeropuerto aeropuerto)
     {
-        MoverHacia(pista.EntradaAInicial);
-        _pista = pista;
+        MoverHacia(aeropuerto.Pista.EntradaAInicial);
+        _aeropuerto = aeropuerto;
+        _pista = aeropuerto.Pista;
         Tramo = TramoDeCircuitoDeAterrizaje.HaciaInicial;
     }
 
     private void SiguienteTramoDeCircuitoDeAterrizaje()
     {
-        switch(Tramo)
+        switch (Tramo)
         {
             case TramoDeCircuitoDeAterrizaje.HaciaInicial:
                 Tramo = TramoDeCircuitoDeAterrizaje.Inicial;
                 Destino = _pista.VirajeABasica;
                 break;
-            
+
             case TramoDeCircuitoDeAterrizaje.Inicial:
                 Tramo = TramoDeCircuitoDeAterrizaje.Basica;
                 Destino = _pista.VirajeAFinal;
@@ -288,7 +304,7 @@ public class Aeronave : Unidad
 
         float distanciaRestante = Vector2.Distance(Posicion, Destino);
 
-        if(distanciaRestante <= distanciaRecorrida && TipoDeUnidad.PuedeDetenerse)
+        if (distanciaRestante <= distanciaRecorrida && TipoDeUnidad.PuedeDetenerse)
         {
             Posicion = Destino;
             VelocidadActual = TipoDeUnidad.VelocidadMinima;
@@ -309,7 +325,7 @@ public class Aeronave : Unidad
         {
             _enEspera = true;
         }
-        if(_enEspera)
+        if (_enEspera)
         {
             float proporcion = TipoDeUnidad.RadioDeGiro * 1.2f / distanciaRestante;
             rumboDeseado += Math.Min(150, 90 * proporcion * proporcion);
@@ -317,7 +333,7 @@ public class Aeronave : Unidad
 
         float giroMaximo = segundos * Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro);
         Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
-        
+
         float alineacion = Math.Max(0, Vector2.Dot(Frente, direccion));
         float cercania = Math.Min(1, distanciaRestante / DistanciaDeFrenado);
 
@@ -355,6 +371,17 @@ public class Aeronave : Unidad
         VelocidadActual = Math.Max(0, VelocidadActual - segundos * FrenadoEnPista);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
+
+        if (VelocidadActual <= VelocidadDeRodaje)
+        {
+            List<Vector2> ruta = _aeropuerto.RutaDesdePista(this);
+
+            if (ruta != null)
+            {
+                Rodar(ruta);
+                return;
+            }
+        }
 
         if (VelocidadActual == 0)
         {

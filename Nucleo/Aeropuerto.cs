@@ -7,12 +7,14 @@ namespace OldRealWar.Nucleo;
 public class Aeropuerto
 {
     private readonly List<PlazaAeropuerto> _plazas = new();
+    private readonly List<SalidaDePista> _salidas = new();
     public Vector2 Posicion { get; }
     public Pista Pista { get; }
     public CallesDeRodaje Calles { get; }
     public const float MedioAncho = 600f;
     public const float LimiteFondo = -310f;
     public const float LimiteFrente = 120f;
+    public const float DistanciaParaDoblarEnCalle = 30f;
 
     public Aeropuerto(Vector2 posicion, Pista pista = null, CallesDeRodaje calles = null)
     {
@@ -24,6 +26,52 @@ public class Aeropuerto
     public void AgregarPlaza(Vector2 posicion, TipoDePlaza tipo = TipoDePlaza.Helipuerto)
     {
         _plazas.Add(new PlazaAeropuerto(posicion, tipo));
+    }
+
+    public void AgregarSalida(Vector2 enPista, Vector2 enRodaje)
+    {
+        _salidas.Add(new SalidaDePista(enPista, enRodaje));
+    }
+
+    private SalidaDePista ProximaSalida(Vector2 posicion)
+    {
+        SalidaDePista mejor = null;
+        float menorDistancia = float.MaxValue;
+
+        foreach (SalidaDePista salida in _salidas)
+        {
+            float distancia = salida.EnPista.X - posicion.X;
+
+            if (distancia < menorDistancia && distancia > DistanciaParaDoblarEnCalle)
+            {
+                menorDistancia = distancia;
+                mejor = salida;
+            }
+        }
+
+        return mejor;
+    }
+
+    public List<Vector2> RutaDesdePista(Aeronave aeronave)
+    {
+        SalidaDePista salida = ProximaSalida(aeronave.Posicion);
+
+        if (Calles == null || salida == null)
+        {
+            return null;
+        }
+
+        PlazaAeropuerto plaza = PedirPlaza(aeronave);
+
+        if (plaza == null)
+        {
+            return null;    
+        }
+
+        List<Vector2> ruta = [salida.EnPista, salida.EnRodaje];
+        ruta.AddRange(Calles.RutaHasta(salida.EnRodaje, plaza.Posicion));
+
+        return ruta;
     }
 
     public PlazaAeropuerto PedirPlaza(Aeronave aeronaveOcupante)

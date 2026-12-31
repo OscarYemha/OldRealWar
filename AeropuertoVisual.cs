@@ -31,7 +31,7 @@ public partial class AeropuertoVisual : Node3D
 
 		var calles = new CallesDeRodaje(columnas, lineas, calleDeRodaje);
 
-        _aeropuerto = new Aeropuerto(PosicionEnElMapa(this), pista);
+        _aeropuerto = new Aeropuerto(PosicionEnElMapa(this), pista, calles);
 
         foreach (Node nodo in FindChildren("Helipuerto_*"))
         {
@@ -45,6 +45,14 @@ public partial class AeropuertoVisual : Node3D
 			var punto = (Node3D)nodo;
 
 			_aeropuerto.AgregarPlaza(PosicionEnElMapa(punto), TipoDePlaza.Avion);
+		}
+
+		for (int i = 1; i <= 6; i++)
+		{
+			var entrada = (Node3D)FindChild($"Entrada_{i}");
+			var rodaje = (Node3D)FindChild($"Rodaje_{i}");
+
+			_aeropuerto.AgregarSalida(PosicionEnElMapa(entrada), PosicionEnElMapa(rodaje));
 		}
 
 		_radarRotatorio = (Node3D)FindChild("Radar");

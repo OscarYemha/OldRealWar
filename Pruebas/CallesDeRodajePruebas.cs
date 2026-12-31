@@ -36,4 +36,20 @@ public class CallesDeRodajePruebas
         Assert.Equal(new Vector2(-236, -5), ruta[0]);
     }
 
+    [Fact]
+    public void Ruta_SaleDeLaPistaPorLaProximaCalle()
+    {
+        var calles = new CallesDeRodaje([-236, 0, 236], [-5, -50, -126, -202], -5);
+        var aeropuerto = new Aeropuerto(Vector2.Zero, null, calles);
+        aeropuerto.AgregarPlaza(new Vector2(-141, -88), TipoDePlaza.Avion);
+        aeropuerto.AgregarSalida(new Vector2(-330, 95), new Vector2(-330, -5));
+        aeropuerto.AgregarSalida(new Vector2(-130, 95), new Vector2(-130, -5));
+        aeropuerto.AgregarSalida(new Vector2(130, 95), new Vector2(130, -5));
+        var avion = new Aeronave(Catalogo.F16, Bando.Jugador, new Vector2(-189, 95));
+
+        List<Vector2> ruta = aeropuerto.RutaDesdePista(avion);
+
+        Assert.Equal(new Vector2(-130, 95), ruta[0]);
+        Assert.Equal(new Vector2(-141, -88), ruta[^1]);
+    }
 }
