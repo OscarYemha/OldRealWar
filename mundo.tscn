@@ -92,7 +92,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -555, 0, 95)
 script = ExtResource("1_6ba58")
 Modelo = 5
-EstadoInicial = 0
 SonidoDeMotor = ExtResource("9_qobow")
 Paracaidas = ExtResource("10_8wx08")
 

@@ -32,7 +32,6 @@ public class Aeronave : Unidad
     public const float RadioDeLlegada = 10f;
     public const float AlturaDeCircuitoDeAterrizaje = 60f;
     public const float VelocidadDeAscenso = 10f;
-    public const float FrenadoEnVueloParaEntrarACircuitoAterrizaje = 80f;
     private const float AlturaDeSalidaHelicoptero = 20f;
     private bool _vaADespegar;
     private bool _enEspera;
@@ -53,7 +52,7 @@ public class Aeronave : Unidad
             float velocidadDeEntrada = TipoDeUnidad.VelocidadMinima * 1.6f;
             float distancia = Math.Max(0, Vector2.Distance(Posicion, Destino) - Pista.RadioDeViraje);
 
-            return MathF.Sqrt(velocidadDeEntrada * velocidadDeEntrada + 2 * FrenadoEnVueloParaEntrarACircuitoAterrizaje * distancia / Escala.KmhAMetros(1));
+            return MathF.Sqrt(velocidadDeEntrada * velocidadDeEntrada + 2 * TipoDeUnidad.FrenadoEnVuelo * distancia / Escala.KmhAMetros(1));
         }
     }
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
@@ -458,7 +457,7 @@ public class Aeronave : Unidad
         float velocidadSegunTipo = TipoDeUnidad.PuedeDetenerse ? TipoDeUnidad.VelocidadCrucero * alineacion * cercania : VelocidadDeTramoCircuitoDeAterrizaje;
         float velocidadDeseada = Math.Max(TipoDeUnidad.VelocidadMinima, velocidadSegunTipo);
         float aumentoMaximo = segundos * Escala.AceleracionAKmh(TipoDeUnidad.Aceleracion);
-        float frenadoMaximo = TipoDeUnidad.PuedeDetenerse ? VelocidadActual : segundos * FrenadoEnVueloParaEntrarACircuitoAterrizaje;
+        float frenadoMaximo = TipoDeUnidad.PuedeDetenerse ? VelocidadActual : segundos * TipoDeUnidad.FrenadoEnVuelo;
         VelocidadActual += Math.Clamp(velocidadDeseada - VelocidadActual, -frenadoMaximo, aumentoMaximo);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
