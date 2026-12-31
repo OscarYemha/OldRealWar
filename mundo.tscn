@@ -18,6 +18,13 @@
 [ext_resource type="PackedScene" uid="uid://drm1ld200r01l" path="res://Modelos/Paracaidas_de_frenado.glb" id="10_8wx08"]
 [ext_resource type="PackedScene" uid="uid://c4pxngp3nig2t" path="res://Modelos/SR-71.glb" id="10_744hw"]
 [ext_resource type="PackedScene" uid="uid://vgojgoo4t325" path="res://Modelos/Paracaidas_F117.glb" id="14_8wx08"]
+[ext_resource type="Script" uid="uid://d4ep78ioy6ir2" path="res://VidaDelAeropuerto.cs" id="19_bve4g"]
+[ext_resource type="PackedScene" uid="uid://6bwde3sqetka" path="res://Modelos/Camion_bomberos.glb" id="20_t4fig"]
+[ext_resource type="PackedScene" uid="uid://47s6fxwveg0t" path="res://Modelos/Cisterna.glb" id="21_muygd"]
+[ext_resource type="PackedScene" uid="uid://dec4c50q6r61r" path="res://Modelos/Tractor.glb" id="22_y1gce"]
+[ext_resource type="PackedScene" uid="uid://mbwb8prjig02" path="res://Modelos/Furgon.glb" id="23_nf3ij"]
+[ext_resource type="PackedScene" uid="uid://cdkwl30tl6u4m" path="res://Modelos/Jeep.glb" id="24_f3apa"]
+[ext_resource type="PackedScene" uid="uid://kk3moce4sl4k" path="res://Modelos/Camioneta.glb" id="25_a2s0j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ckkb"]
 albedo_color = Color(0.35686275, 0.41960785, 0.22745098, 1)
@@ -128,3 +135,12 @@ script = ExtResource("8_t8jxu")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1991961994]
 environment = SubResource("Environment_2hh7m")
+
+[node name="Vida" type="Node3D" parent="." unique_id=1930684074]
+script = ExtResource("19_bve4g")
+CamionDeBomberos = ExtResource("20_t4fig")
+Cisterna = ExtResource("21_muygd")
+Tractor = ExtResource("22_y1gce")
+Furgon = ExtResource("23_nf3ij")
+Jeep = ExtResource("24_f3apa")
+Camioneta = ExtResource("25_a2s0j")
