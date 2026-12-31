@@ -34,7 +34,7 @@ public class Aeropuerto
         PlazaAeropuerto plazaAeropuerto = PedirPlaza(aeronave);
         if (plazaAeropuerto != null)
         {
-            aeronave.EstacionarEn(this, plazaAeropuerto.Posicion);           
+            aeronave.EstacionarEn(this, plazaAeropuerto.Posicion);
         }
     }
 
@@ -159,16 +159,34 @@ public class Aeropuerto
             ? TipoDePlaza.Helipuerto
             : TipoDePlaza.Avion;
 
+        Vector2 cabecera = Pista?.Inicio ?? Posicion;
+        bool seAsignaCerca = aeronaveOcupante.TipoDeUnidad.PuedeDetenerse
+            || aeronaveOcupante.TipoDeUnidad.Categoria == Categoria.Caza;
+
+        PlazaAeropuerto mejor = null;
+        float menorPuntaje = float.MaxValue;
+
+
         foreach (PlazaAeropuerto plazaAeropuerto in _plazas)
         {
-            if (plazaAeropuerto.EstaLibre && plazaAeropuerto.Tipo == tipoBuscado)
+            float distancia = Vector2.Distance(plazaAeropuerto.Posicion, cabecera);
+            float puntaje = seAsignaCerca ? distancia : -distancia;
+
+            if (!plazaAeropuerto.EstaLibre || plazaAeropuerto.Tipo != tipoBuscado)
             {
-                plazaAeropuerto.ReservarPlaza(aeronaveOcupante);
-                return plazaAeropuerto;
+                continue;
+            }
+
+            if (puntaje < menorPuntaje)
+            {
+                menorPuntaje = puntaje;
+                mejor = plazaAeropuerto;
             }
         }
+        
+        mejor?.ReservarPlaza(aeronaveOcupante);
 
-        return null;
+        return mejor;
     }
 
     public bool Contiene(Vector2 punto)
