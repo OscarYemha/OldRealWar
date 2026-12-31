@@ -33,6 +33,7 @@ public class Aeronave : Unidad
     public const float VelocidadDeAscenso = 10f;
     public const float FrenadoEnVueloParaEntrarACircuitoAterrizaje = 80f;
     private const float AlturaDeSalidaHelicoptero = 20f;
+    private bool _vaADespegar;
     private bool _enEspera;
     private bool _aterrizaAlLlegar;
     private const float TiempoDeArranqueMotor = 3f;
@@ -136,6 +137,14 @@ public class Aeronave : Unidad
             _ruta.Dequeue();
         }
 
+        if (_vaADespegar && _ruta.Count == 1)
+        {
+            _vaADespegar = false;
+            EstadoDeVuelo = EstadoDeVuelo.Despegando;
+
+            return;
+        }
+
         Vector2 punto = _ruta.Peek();
         bool esElUltimo = _ruta.Count == 1;
         float distancia = Vector2.Distance(Posicion, punto);
@@ -192,6 +201,11 @@ public class Aeronave : Unidad
 
     private void CarreraPorPista(float segundos)
     {
+        if (_pista != null)
+        {
+            GirarEnTierra(_pista.PuntoDelEje(Posicion, DistanciaDeVistaEnPista), segundos);
+        }
+
         float aumentoMaximo = segundos * Escala.AceleracionDeDespegueAKmh(TipoDeUnidad.Aceleracion);
         VelocidadActual = Math.Min(TipoDeUnidad.VelocidadCrucero, VelocidadActual + aumentoMaximo);
 
@@ -306,6 +320,18 @@ public class Aeronave : Unidad
         _aterrizaAlLlegar = false;
         Tramo = TramoDeCircuitoDeAterrizaje.Ninguno;
 
+        if (EstadoDeVuelo == EstadoDeVuelo.Estacionada && !TipoDeUnidad.PuedeDetenerse)
+        {
+            List<Vector2> ruta = _aeropuerto?.RutaParaDespegar(this);
+
+            if (ruta != null)
+            {
+                _vaADespegar = true;
+                Rodar(ruta);
+                return;
+            }
+        }
+
         Despegar();
     }
 
@@ -357,7 +383,11 @@ public class Aeronave : Unidad
 
         if (EstadoDeVuelo == EstadoDeVuelo.Rodando)
         {
-            AvanzarRodando(segundos);
+            if (motorListo)
+            {
+                AvanzarRodando(segundos);
+            }
+
             return;
         }
 

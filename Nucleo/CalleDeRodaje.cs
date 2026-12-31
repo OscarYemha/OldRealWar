@@ -32,6 +32,34 @@ public class CallesDeRodaje
         return mejor;
     }
 
+    private float LineaDeFrente(Vector2 plaza)
+    {
+        float mejor = float.MaxValue;
+
+        foreach (float linea in _lineas)
+        {
+            if (linea > plaza.Y && linea < mejor)
+            {
+                mejor = linea;
+            }
+        }
+
+        return mejor;
+    }
+
+    public List<Vector2> RutaDesde(Vector2 plaza, Vector2 hasta)
+    {
+        float columna = ColumnaMasCorta(plaza, hasta);
+        float frente = LineaDeFrente(plaza);
+
+        return
+        [
+            new Vector2(plaza.X, frente),
+            new Vector2(columna, frente),
+            new Vector2(columna, _calleDeRodaje)
+        ];
+    }
+
     public List<Vector2> RutaHasta(Vector2 desde, Vector2 plaza)
     {
         float columna = ColumnaMasCorta(desde, plaza);

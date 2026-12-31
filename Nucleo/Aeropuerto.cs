@@ -53,6 +53,40 @@ public class Aeropuerto
         return mejor;
     }
 
+    private SalidaDePista EntradaPorCabecera()
+    {
+        SalidaDePista mejor = null;
+        float menorX = float.MaxValue;
+
+        foreach (SalidaDePista salida in _salidas)
+        {
+            if (salida.EnPista.X < menorX && !salida.EsDiagonal)
+            {
+                menorX = salida.EnPista.X;
+                mejor = salida;
+            }
+        }
+
+        return mejor;
+    }
+
+    public List<Vector2> RutaParaDespegar(Aeronave aeronave)
+    {
+        SalidaDePista entrada = EntradaPorCabecera();
+
+        if (Calles == null || entrada == null || !_plazas.Exists(plaza => plaza.AeronaveOcupante == aeronave))
+        {
+            return null;
+        }
+
+        List<Vector2> ruta = Calles.RutaDesde(aeronave.Posicion, entrada.EnRodaje);
+        ruta.Add(entrada.EnRodaje);
+        ruta.Add(entrada.EnPista);
+        ruta.Add(entrada.EnPista + Pista.Direccion * 40);
+
+        return ruta;
+    }
+
     public List<Vector2> RutaDesdePista(Aeronave aeronave)
     {
         SalidaDePista salida = ProximaSalida(aeronave.Posicion);
