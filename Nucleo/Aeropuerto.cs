@@ -72,12 +72,22 @@ public class Aeropuerto
         List<Vector2> hastaLaPlaza = Calles.RutaHasta(salida.EnRodaje, plaza.Posicion);
         bool doblaHaciaAtras = hastaLaPlaza[0].X < salida.EnRodaje.X;
 
-        List<Vector2> ruta = [salida.EnPista];
+        List<Vector2> ruta = [];
+        Vector2 haciaElRodaje = Vector2.Normalize(salida.EnRodaje - salida.EnPista);
+
+        if (salida.EsDiagonal)
+        {
+            ruta.Add(salida.EnPista - Pista.Direccion * 35);
+            ruta.Add(salida.EnPista + haciaElRodaje * 30);
+        }
+        else
+        {
+            ruta.Add(salida.EnPista);
+        }
 
         if (salida.EsDiagonal && doblaHaciaAtras)
         {
-            Vector2 haciaLaPista = Vector2.Normalize(salida.EnPista - salida.EnRodaje);
-            Vector2 viraje = salida.EnRodaje + haciaLaPista * DistanciaDeViraje;
+            Vector2 viraje = salida.EnRodaje - haciaElRodaje * DistanciaDeViraje;
 
             ruta.Add(viraje);
             ruta.Add(new Vector2(viraje.X, salida.EnRodaje.Y));

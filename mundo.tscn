@@ -15,7 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://dkscj1w5plstp" path="res://Modelos/Su-27.glb" id="8_qobow"]
 [ext_resource type="Script" uid="uid://d1u2m4xmh7tv1" path="res://AeropuertoVisual.cs" id="8_t8jxu"]
 [ext_resource type="AudioStream" uid="uid://b8y5q6loplfgx" path="res://Sonidos/motor-sr71.ogg" id="9_qobow"]
+[ext_resource type="PackedScene" uid="uid://drm1ld200r01l" path="res://Modelos/Paracaidas_de_frenado.glb" id="10_8wx08"]
 [ext_resource type="PackedScene" uid="uid://c4pxngp3nig2t" path="res://Modelos/SR-71.glb" id="10_744hw"]
+[ext_resource type="PackedScene" uid="uid://vgojgoo4t325" path="res://Modelos/Paracaidas_F117.glb" id="14_8wx08"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ckkb"]
 albedo_color = Color(0.35686275, 0.41960785, 0.22745098, 1)
@@ -90,6 +92,7 @@ script = ExtResource("1_6ba58")
 Modelo = 5
 EstadoInicial = 0
 SonidoDeMotor = ExtResource("9_qobow")
+Paracaidas = ExtResource("10_8wx08")
 
 [node name="SR-71" parent="SR71" unique_id=1608400849 instance=ExtResource("10_744hw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0)
@@ -108,6 +111,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 15, 0)
 script = ExtResource("1_6ba58")
 Modelo = 1
 SonidoDeMotor = ExtResource("5_0crsg")
+Paracaidas = ExtResource("14_8wx08")
+EngancheDelParacaidas = Vector3(0, 2.4, 4)
 
 [node name="F-117" parent="F117" unique_id=41994816 instance=ExtResource("6_pfhxm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)

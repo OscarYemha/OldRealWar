@@ -21,4 +21,11 @@ public class Pista
         Inicio = inicio;
         Fin = fin;
     }
+
+    public Vector2 PuntoDelEje(Vector2 posicion, float adelante)
+    {
+        float recorrido = Vector2.Dot(posicion - Inicio, Direccion);
+
+        return Inicio + Direccion * (recorrido + adelante);
+    }
 }

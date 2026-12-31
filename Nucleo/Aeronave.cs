@@ -41,13 +41,13 @@ public class Aeronave : Unidad
     private Aeropuerto _aeropuerto;
     private float RadioDeGiroActual => Escala.KmhAMetros(VelocidadActual) / (Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro) * MathF.PI / 180);
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
-    public const float FrenadoEnPista = 22f;
     public const float VelocidadDeApoyo = 1.5f;
     private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
     public const float VelocidadDeRodaje = 75f;
     public const float VelocidadDeRodajeEnCurva = 30f;
     public const float GiroEnTierra = 20f;
     private const float DistanciaDeVista = 18f;
+    private const float DistanciaDeVistaEnPista = 80f;
     private readonly Queue<Vector2> _ruta = new();
 
     public Aeronave(TipoDeUnidad tipoDeUnidad, Bando bando, Vector2 posicion, EstadoDeVuelo estadoDeVuelo = EstadoDeVuelo.EnVuelo) : base(tipoDeUnidad, bando, posicion)
@@ -94,9 +94,16 @@ public class Aeronave : Unidad
 
     private float DesvioHacia(Vector2 punto)
     {
+        if (Vector2.Distance(Posicion, punto) < 0.001f)
+        {
+            return 0;
+        }
+
         Vector2 direccion = Vector2.Normalize(punto - Posicion);
 
-        return MathF.Acos(Math.Clamp(Vector2.Dot(Frente, direccion), -1, 1) * 180 / MathF.PI);
+        float coseno = Math.Clamp(Vector2.Dot(Frente, direccion), -1, 1);
+
+        return MathF.Acos(coseno) * 180 / MathF.PI;
     }
 
     private void AvanzarRodando(float segundos)
@@ -125,13 +132,7 @@ public class Aeronave : Unidad
             return;
         }
 
-        Vector2 direccion = Vector2.Normalize(punto - Posicion);
-        float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
-
-        float desvio = DesvioHacia(punto);
-        float giroDisponible = Math.Min(GiroEnTierra, Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro));
-        float giroMaximo = segundos * Math.Min(giroDisponible, desvio * 2);
-        Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
+        GirarEnTierra(punto, segundos);
 
         float desvioAdelante = DesvioHacia(PuntoAdelante());
         float cerrada = Math.Clamp((desvioAdelante - 12) / 12, 0, 1);
@@ -145,6 +146,17 @@ public class Aeronave : Unidad
         VelocidadActual += Math.Clamp(velocidadDeseada - VelocidadActual, -40 * segundos, 20 * segundos);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
+    }
+
+    private void GirarEnTierra(Vector2 punto, float segundos)
+    {
+        Vector2 direccion = Vector2.Normalize(punto - Posicion);
+        float rumboDeseado = MathF.Atan2(direccion.Y, direccion.X) * 180 / MathF.PI;
+
+        float desvio = DesvioHacia(punto);
+        float giroDisponible = Math.Min(GiroEnTierra, Escala.GiroAEscala(TipoDeUnidad.VelocidadDeGiro));
+        float giroMaximo = segundos * Math.Min(giroDisponible, desvio * 2);
+        Rumbo = Angulos.GirarHacia(Rumbo, rumboDeseado, giroMaximo);
     }
 
     public void Despegar()
@@ -392,7 +404,9 @@ public class Aeronave : Unidad
 
     private void FrenarEnPista(float segundos)
     {
-        VelocidadActual = Math.Max(0, VelocidadActual - segundos * FrenadoEnPista);
+        GirarEnTierra(_pista.PuntoDelEje(Posicion, DistanciaDeVistaEnPista), segundos);
+        
+        VelocidadActual = Math.Max(0, VelocidadActual - segundos * TipoDeUnidad.Frenado);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
 
@@ -412,4 +426,4 @@ public class Aeronave : Unidad
             EstadoDeVuelo = EstadoDeVuelo.Estacionada;
         }
     }
-};
+}
