@@ -6,6 +6,26 @@ namespace Pruebas;
 public class UnidadPruebas
 {
     [Fact]
+    public void SR71_BajaA60ParaEntrarACircuitoDeAterrizaje()
+    {
+        var avion = new Aeronave(Catalogo.SR71, Bando.Jugador, new Vector2(-5000, 0));
+
+        Assert.Equal(Catalogo.SR71.AlturaDeVuelo, avion.Altura);
+
+        var pista = new Pista(new Vector2(-555, 95), new Vector2(555, 95));
+        var aeropuerto = new Aeropuerto(Vector2.Zero, pista);
+        
+        avion.EntrarAlCircuitoDeAterrizaje(aeropuerto);
+
+        for (int i = 0; i < 10; i++)
+        {
+            avion.Avanzar(1);
+        }
+
+        Assert.Equal(Aeronave.AlturaDeCircuitoDeAterrizaje, avion.Altura);
+    }
+
+    [Fact]
     public void F16_Creado_Tiene100DeVida()
     {
         var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
@@ -54,7 +74,7 @@ public class UnidadPruebas
     {
         var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
         avion.MoverHacia(new Vector2(1000, 0));
-        
+
         for (int cuadro = 0; cuadro < 300; cuadro++)
         {
             avion.Avanzar(1f / 60);
@@ -68,7 +88,7 @@ public class UnidadPruebas
     {
         var avion = new Aeronave(Catalogo.F16, Bando.Jugador, Vector2.Zero);
         avion.MoverHacia(new Vector2(500, 0));
-        
+
         for (int cuadro = 0; cuadro < 3600; cuadro++)
         {
             avion.Avanzar(1f / 60);
@@ -147,7 +167,7 @@ public class UnidadPruebas
             helicoptero.Avanzar(1);
         }
         Assert.True(helicoptero.Posicion.X > 0);
-        Assert.Equal(60, helicoptero.Altura);
+        Assert.Equal(Catalogo.Apache.AlturaDeVuelo, helicoptero.Altura);
         Assert.Equal(EstadoDeVuelo.EnVuelo, helicoptero.EstadoDeVuelo);
     }
 
@@ -229,7 +249,7 @@ public class UnidadPruebas
         var helicoptero = new Aeronave(Catalogo.Apache, Bando.Jugador, Vector2.Zero);
         helicoptero.Aterrizar(helicoptero.Posicion);
         helicoptero.Avanzar(1);
-        helicoptero.Avanzar(3);
+        helicoptero.Avanzar(2);
         helicoptero.MoverHacia(new Vector2(500, 0));
 
         Assert.Equal(EstadoDeVuelo.Despegando, helicoptero.EstadoDeVuelo);
@@ -237,6 +257,6 @@ public class UnidadPruebas
         helicoptero.Avanzar(3);
 
         Assert.Equal(EstadoDeVuelo.EnVuelo, helicoptero.EstadoDeVuelo);
-        Assert.Equal(60, helicoptero.Altura);
+        Assert.Equal(Catalogo.Apache.AlturaDeVuelo, helicoptero.Altura);
     }
 }

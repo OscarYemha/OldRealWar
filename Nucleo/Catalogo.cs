@@ -30,10 +30,10 @@ public static class Catalogo
 
     public static readonly TipoDeUnidad Su27 = new TipoDeUnidad(Nombre: "Su-27", Categoria: Categoria.Caza, Blindaje: 0.12f, Envergadura: 14.7f, VelocidadMinima: 230, VelocidadCrucero: 900, VelocidadMaxima: 2500, Aceleracion: 7, VelocidadDeGiro: 20, InclinacionMaxima: 80, DistanciaDeDeteccion: 350, EcoRadar: 1.5f, Armamentos: [new Armamento(Canion, 150), new Armamento(MisilAireAire, 10)]);
 
-    public static readonly TipoDeUnidad SR71 = new TipoDeUnidad(Nombre: "SR-71", Categoria: Categoria.Reconocimiento, Blindaje: 0.05f, Envergadura: 16.9f, VelocidadMinima: 270, VelocidadCrucero: 1500, VelocidadMaxima: 3500, Aceleracion: 2.5f, Frenado: 12f, VelocidadDeGiro: 10, InclinacionMaxima: 45, DistanciaDeDeteccion: 600, EcoRadar: 0.5f, Armamentos: []);
+    public static readonly TipoDeUnidad SR71 = new TipoDeUnidad(Nombre: "SR-71", Categoria: Categoria.Reconocimiento, Blindaje: 0.05f, Envergadura: 16.9f, VelocidadMinima: 270, VelocidadCrucero: 1500, VelocidadMaxima: 3500, Aceleracion: 2.5f, AlturaDeVuelo: 150, Frenado: 12f, VelocidadDeGiro: 10, InclinacionMaxima: 45, DistanciaDeDeteccion: 600, EcoRadar: 0.5f, Armamentos: []);
 
     // ---------- Helicópteros ----------
-    public static readonly TipoDeUnidad Apache = new TipoDeUnidad(Nombre: "Apache", Categoria: Categoria.Helicoptero, Blindaje: 0.3f, Envergadura: 14.6f, VelocidadMinima: 0, VelocidadCrucero: 265, VelocidadMaxima: 293, Aceleracion: 6, VelocidadDeGiro: 60, InclinacionMaxima: 45, DistanciaDeDeteccion: 200, EcoRadar: 0.8f, Armamentos: [new Armamento(Canion, 1200), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
+    public static readonly TipoDeUnidad Apache = new TipoDeUnidad(Nombre: "Apache", Categoria: Categoria.Helicoptero, Blindaje: 0.3f, Envergadura: 14.6f, VelocidadMinima: 0, VelocidadCrucero: 265, VelocidadMaxima: 293, Aceleracion: 6, AlturaDeVuelo: 40, VelocidadDeGiro: 60, InclinacionMaxima: 45, DistanciaDeDeteccion: 200, EcoRadar: 0.8f, Armamentos: [new Armamento(Canion, 1200), new Armamento(MisilAireAire, 8), new Armamento(MisilAireTierra, 8)]);
 
     public static TipoDeUnidad Obtener(Modelo modelo) => modelo switch
     {

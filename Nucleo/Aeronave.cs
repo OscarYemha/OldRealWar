@@ -28,7 +28,7 @@ public class Aeronave : Unidad
     public float Altura { get; private set; }
     public EstadoDeVuelo EstadoDeVuelo { get; private set; }
     public const float RadioDeLlegada = 10f;
-    public const float AlturaDeVuelo = 60f;
+    public const float AlturaDeCircuitoDeAterrizaje = 60f;
     public const float VelocidadDeAscenso = 10f;
     public const float FrenadoEnVueloParaEntrarACircuitoAterrizaje = 40f;
     private const float AlturaDeSalidaHelicoptero = 20f;
@@ -43,6 +43,7 @@ public class Aeronave : Unidad
     public const float DistanciaDeDescenso = Pista.SeparacionDePistaEnInicial + Pista.DistanciaDeFinal;
     public const float VelocidadDeApoyo = 1.5f;
     private float VelocidadVertical => Math.Clamp(Altura * 0.6f, VelocidadDeApoyo, VelocidadDeAscenso);
+    private float AlturaFinDeDespegue => Math.Min(TipoDeUnidad.AlturaDeVuelo, AlturaDeCircuitoDeAterrizaje);
     public const float VelocidadDeRodaje = 75f;
     public const float VelocidadDeRodajeEnCurva = 30f;
     public const float GiroEnTierra = 20f;
@@ -54,7 +55,7 @@ public class Aeronave : Unidad
     {
         EstadoDeVuelo = estadoDeVuelo;
         VelocidadActual = estadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : tipoDeUnidad.VelocidadCrucero;
-        Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : AlturaDeVuelo;
+        Altura = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : TipoDeUnidad.AlturaDeVuelo;
         Potencia = EstadoDeVuelo == EstadoDeVuelo.Estacionada ? 0 : 1;
     }
 
@@ -190,9 +191,9 @@ public class Aeronave : Unidad
 
     private void Ascender(float segundos)
     {
-        Altura = Math.Min(AlturaDeVuelo, Altura + segundos * VelocidadVertical);
+        Altura = Math.Min(AlturaFinDeDespegue, Altura + segundos * VelocidadVertical);
 
-        if (Altura == AlturaDeVuelo)
+        if (Altura == AlturaFinDeDespegue)
         {
             EstadoDeVuelo = EstadoDeVuelo.EnVuelo;
         }
@@ -208,6 +209,14 @@ public class Aeronave : Unidad
         }
     }
 
+    private void AjustarAltura(float segundos)
+    {
+        float alturaDeseada = Tramo == TramoDeCircuitoDeAterrizaje.Ninguno ? TipoDeUnidad.AlturaDeVuelo : AlturaDeCircuitoDeAterrizaje;
+
+        float cambioMaximo = segundos * VelocidadDeAscenso;
+        Altura += Math.Clamp(alturaDeseada - Altura, -cambioMaximo, cambioMaximo);
+    }
+
     private void DescenderEnCircuitoDeAterrizaje()
     {
         float distanciaAlPuntoDeToque = Vector2.Distance(Posicion, Destino);
@@ -217,7 +226,7 @@ public class Aeronave : Unidad
             distanciaAlPuntoDeToque += Vector2.Distance(_pista.VirajeAFinal, _pista.PuntoDeToque);
         }
 
-        Altura = Math.Min(Altura, AlturaDeVuelo * distanciaAlPuntoDeToque / DistanciaDeDescenso);
+        Altura = Math.Min(Altura, AlturaDeCircuitoDeAterrizaje * distanciaAlPuntoDeToque / DistanciaDeDescenso);
     }
 
     public void Aterrizar(Vector2 lugar)
@@ -331,6 +340,11 @@ public class Aeronave : Unidad
             return;
         }
 
+        if (EstadoDeVuelo == EstadoDeVuelo.EnVuelo && Tramo != TramoDeCircuitoDeAterrizaje.Basica && Tramo != TramoDeCircuitoDeAterrizaje.Final)
+        {
+            AjustarAltura(segundos);
+        }
+
         float distanciaRecorrida = segundos * Escala.KmhAMetros(TipoDeUnidad.VelocidadCrucero);
 
         if (Tramo != TramoDeCircuitoDeAterrizaje.Ninguno && Vector2.Distance(Posicion, Destino) <= RadioDeGiroActual && Tramo != TramoDeCircuitoDeAterrizaje.Final)
@@ -405,7 +419,7 @@ public class Aeronave : Unidad
     private void FrenarEnPista(float segundos)
     {
         GirarEnTierra(_pista.PuntoDelEje(Posicion, DistanciaDeVistaEnPista), segundos);
-        
+
         VelocidadActual = Math.Max(0, VelocidadActual - segundos * TipoDeUnidad.Frenado);
 
         Posicion += Frente * segundos * Escala.KmhAMetros(VelocidadActual);
